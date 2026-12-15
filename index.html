@@ -9,28 +9,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Cinzel:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   FHD 1920 x 1080 가로 화면 고정
-   창/프로젝터 크기에 맞춰 비율 그대로 확대·축소됩니다.
+   FHD 1920 x 1080 가로 화면 고정 (창 크기에 맞춰 비율 유지 확대·축소)
    ========================================================= */
 :root{
-  --gold:#f3d27a; --gold-l:#fff1c1; --gold-d:#b8862b; --wine:#4a0f22; --red:#c1272d;
+  --gold:#f3d27a; --gold-l:#fff1c1; --gold-d:#b8862b;
   --num-font:'Oswald','Impact','Arial Narrow',sans-serif;
   --serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
+  --goldtext:linear-gradient(180deg,#fffbe8 0%,#f6dc8e 48%,#c99031 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden}
 html{background:#060917}
-body{background:
+body{color:#fff; font-family:var(--serif); user-select:none; -webkit-user-select:none;
+  background:
     radial-gradient(ellipse 80% 55% at 50% 118%, rgba(150,22,52,.55), transparent 70%),
     radial-gradient(ellipse 90% 70% at 50% -10%, #1f2f66 0%, #0b1230 50%, #060917 85%);
   background-color:#060917}
-body{color:#fff; font-family:var(--serif); user-select:none; -webkit-user-select:none}
+body.nocursor, body.nocursor *{cursor:none !important}
 
 #screen{position:absolute; left:50%; top:50%; width:1920px; height:1080px; overflow:hidden;
   transform-origin:50% 50%; transform:translate(-50%,-50%) scale(var(--s,1))}
 canvas{position:absolute; left:0; top:0; width:1920px; height:1080px; pointer-events:none}
 #snow{z-index:0}
 #fx{z-index:20}
+#spot{position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,45%), rgba(255,220,150,.07), transparent 65%)}
+#flash{position:absolute; inset:0; z-index:19; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at 50% 50%, rgba(255,244,215,.28), rgba(255,214,140,.06) 38%, transparent 62%)}
+#flash.go{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:1} 100%{opacity:0}}
 
 /* 금색 액자 테두리 */
 .frame{position:absolute; inset:16px; border:1px solid rgba(243,210,122,.38); border-radius:6px; pointer-events:none; z-index:1}
@@ -44,31 +51,35 @@ canvas{position:absolute; left:0; top:0; width:1920px; height:1080px; pointer-ev
   animation:twinkle var(--d) ease-in-out infinite; animation-delay:var(--dl)}
 .bulb::before{content:""; position:absolute; top:-4px; left:3.5px; width:5px; height:5px; background:#3a3324; border-radius:1px}
 @keyframes twinkle{0%,100%{opacity:1; filter:brightness(1.15)} 50%{opacity:.35; filter:brightness(.7)}}
+body.drawing .bulb{animation-duration:.45s}
 
 #app{position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center}
 
-header{text-align:center; padding-top:92px}
-.eyebrow{font-family:'Cinzel',serif; letter-spacing:.55em; color:var(--gold); font-size:22px; opacity:.9; margin-bottom:8px; padding-left:.55em}
-h1{font-size:100px; font-weight:900; line-height:1.12; letter-spacing:.02em;
+header{text-align:center; padding-top:84px}
+.eyebrow{font-family:'Cinzel',serif; letter-spacing:.55em; color:var(--gold); font-size:21px; opacity:.9; margin-bottom:6px; padding-left:.55em}
+h1{font-size:92px; font-weight:900; line-height:1.12; letter-spacing:.02em;
   background:linear-gradient(180deg,#fffbe9 0%,#f6dc8e 42%,#d6a548 70%,#a8771f 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
   filter:drop-shadow(0 4px 22px rgba(243,210,122,.28))}
-.sub{display:inline-flex; align-items:center; gap:.9em; margin-top:8px; color:#f6e7c1; font-weight:500;
-  font-size:36px; letter-spacing:.32em; padding-left:.32em}
+.sub{display:inline-flex; align-items:center; gap:.9em; margin-top:4px; color:#f6e7c1; font-weight:500;
+  font-size:33px; letter-spacing:.32em; padding-left:.32em}
 .sub::before,.sub::after{content:""; width:96px; height:1px; background:linear-gradient(90deg,transparent,var(--gold))}
 .sub::after{background:linear-gradient(90deg,var(--gold),transparent)}
 
-main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding-top:20px; cursor:pointer; min-height:0}
-.view{display:flex; align-items:center; justify-content:center}
+main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding-top:30px; cursor:pointer; min-height:0}
+.view{display:flex; align-items:center; justify-content:center;
+  transform:perspective(1600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .4s ease-out}
 .view.hidden{display:none}
-#multi{gap:48px}
-.slot{display:flex; flex-direction:column; align-items:center; gap:16px}
-.slot-label{font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.2em; font-size:21px; opacity:.85}
+#multi{gap:66px}
+.slot{display:flex; flex-direction:column; align-items:center; gap:46px}
+.slot-label{font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.2em; font-size:21px; opacity:.85; transition:.3s}
+.slot.done .slot-label{opacity:1; text-shadow:0 0 12px rgba(255,214,120,.8)}
 
 /* 번호 메달 */
-.ball{position:relative; width:var(--size); height:var(--size); border-radius:50%; flex:none}
-#single .ball{--size:440px; --fs:196px}
-#multi .ball{--size:300px; --fs:136px}
+.ball{position:relative; width:var(--size); height:var(--size); border-radius:50%; flex:none; transition:transform .3s}
+#single .ball{--size:390px; --fs:168px}
+#multi .ball{--size:270px; --fs:108px}
+.ball.idle:hover{transform:scale(1.035)}
 .ball .rays{position:absolute; inset:-48%; border-radius:50%; opacity:0; transition:opacity .5s;
   background:repeating-conic-gradient(from 0deg, rgba(255,226,150,.22) 0deg 5deg, transparent 5deg 15deg);
   -webkit-mask:radial-gradient(circle, #000 28%, transparent 68%); mask:radial-gradient(circle, #000 28%, transparent 68%)}
@@ -81,43 +92,85 @@ main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:
 .ball .face{position:absolute; inset:5.5%; border-radius:50%; display:grid; place-items:center; overflow:hidden;
   background:radial-gradient(circle at 50% 28%, #8a1d3e 0%, #521027 42%, #22060f 100%);
   box-shadow:inset 0 10px 34px rgba(0,0,0,.65), inset 0 -8px 24px rgba(255,200,120,.10)}
-.ball .face::before{content:""; position:absolute; inset:0; border-radius:50%;
-  background:radial-gradient(ellipse 60% 28% at 50% 14%, rgba(255,255,255,.22), transparent 70%)}
+.ball .face::before{content:""; position:absolute; inset:0; border-radius:50%; z-index:2; pointer-events:none;
+  background:radial-gradient(ellipse 60% 28% at 50% 14%, rgba(255,255,255,.2), transparent 70%)}
 .ball .face::after{content:""; position:absolute; inset:4%; border-radius:50%; border:1px dashed rgba(243,210,122,.28)}
-.num{position:relative; z-index:1; font-family:var(--num-font); font-weight:700; font-size:var(--fs); line-height:1;
-  font-variant-numeric:tabular-nums; letter-spacing:.01em;
-  background:linear-gradient(180deg,#fffbe8 0%,#f6dc8e 48%,#c99031 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
-.ball.idle .num{opacity:.55}
-.ball.rolling .num{filter:blur(.6px) drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+/* 회전 중 스캔 라인 */
+.ball .scan{position:absolute; inset:0; border-radius:50%; opacity:0; z-index:1;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,214,120,.18) 40deg, transparent 80deg)}
+.ball.rolling .scan{opacity:1; animation:spin .9s linear infinite}
+
+/* 물음표 / 숫자 릴 */
+.qmark{position:relative; z-index:1; font-family:var(--num-font); font-weight:700; font-size:var(--fs); line-height:1;
+  background:var(--goldtext); -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.55}
+.ball:not(.idle) .qmark{display:none}
+.reels{position:relative; z-index:1; display:flex; font-family:var(--num-font); font-weight:700; font-size:var(--fs);
+  font-variant-numeric:tabular-nums; filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}
+.ball.idle .reels{display:none}
+.reel{width:.58em; height:1.3em; overflow:hidden; transition:width .45s cubic-bezier(.3,.7,.3,1), opacity .35s;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+  mask:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+.reel.lead{width:0; opacity:0}
+.strip{display:flex; flex-direction:column; will-change:transform}
+.strip span{display:block; height:1.3em; line-height:1.3em; text-align:center;
+  background:var(--goldtext); -webkit-background-clip:text; background-clip:text; color:transparent}
+.reel.lock{animation:lock .35s ease-out}
+@keyframes lock{0%{filter:brightness(2.2)} 100%{filter:none}}
+
+/* 카운트 다이얼 (눈금 + 진행 링) */
+.dial{position:absolute; left:-12%; top:-12%; width:124%; height:124%; overflow:visible; pointer-events:none}
+.dial .tk{stroke:rgba(243,210,122,.2); stroke-width:.45; stroke-linecap:round; transition:stroke .25s}
+.dial .tk.mj{stroke-width:.85; stroke:rgba(243,210,122,.36)}
+.dial .tk.on{stroke:#ffe7a0}
+.dial .track{fill:none; stroke:rgba(243,210,122,.10); stroke-width:1.1}
+.dial .prog{fill:none; stroke:#f6d27a; stroke-width:1.4; stroke-linecap:round; filter:drop-shadow(0 0 1.5px rgba(255,214,110,.9))}
+.dial .dot{opacity:0; transition:opacity .3s}
+.dial .dot circle{fill:#fff6d6; filter:drop-shadow(0 0 2px #ffd36b) drop-shadow(0 0 5px #ffb43c)}
+.ball.rolling .dial .dot{opacity:1}
+.ball.win .dial .tk{stroke:#ffe7a0}
+.ball.win .dial{animation:dialpulse 1.8s ease-in-out infinite}
+@keyframes dialpulse{0%,100%{opacity:1} 50%{opacity:.55}}
+
 .ball.win{animation:pop .75s cubic-bezier(.2,1.7,.4,1)}
 @keyframes pop{0%{transform:scale(.86)} 60%{transform:scale(1.1)} 100%{transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-#msg{height:104px; display:grid; place-items:center; text-align:center}
+#msg{height:96px; display:grid; place-items:center; text-align:center}
 #msg .hint{font-size:28px; color:#f3e6c4; letter-spacing:.12em; animation:breath 2.2s ease-in-out infinite}
 #msg .hint kbd{font-family:'Cinzel',serif; font-weight:700; color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#d6a548);
   padding:.12em .7em; border-radius:6px; margin:0 .3em; letter-spacing:.15em; box-shadow:0 3px 0 #7a5514}
-#msg .rolling{font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.6em; font-size:28px; padding-left:.6em}
-#msg .congrats{font-weight:900; font-size:72px; line-height:1.2; letter-spacing:.12em; color:#fff3cf;
+#msg .rollwrap{display:flex; flex-direction:column; align-items:center; gap:16px}
+#msg .rolling{font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.6em; font-size:26px; padding-left:.6em}
+#msg .rolling i{display:inline-block; width:.35em; animation:dots 1s infinite; font-style:normal}
+#msg .rolling i:nth-child(2){animation-delay:.2s} #msg .rolling i:nth-child(3){animation-delay:.4s}
+@keyframes dots{0%,100%{opacity:.15} 50%{opacity:1}}
+#msg .bar{position:relative; width:440px; height:4px; border-radius:4px; background:rgba(243,210,122,.15); overflow:visible}
+#msg .bar b{position:absolute; left:0; top:0; display:block; height:100%; width:0; border-radius:4px;
+  background:linear-gradient(90deg,#9c6c1d,#fff1c1); box-shadow:0 0 12px #ffd36b; animation:fill var(--t) linear forwards}
+#msg .bar b::after{content:""; position:absolute; right:-5px; top:-4px; width:12px; height:12px; border-radius:50%; background:#fff6d6; box-shadow:0 0 12px 3px #ffc95e}
+@keyframes fill{to{width:100%}}
+#msg .congrats{font-weight:900; font-size:70px; line-height:1.2; letter-spacing:.12em; color:#fff3cf;
   text-shadow:0 0 18px rgba(255,214,120,.7), 0 0 50px rgba(255,170,60,.35); animation:congrats .8s cubic-bezier(.2,1.5,.4,1)}
 @keyframes congrats{0%{opacity:0; transform:scale(.6) translateY(10px)} 100%{opacity:1; transform:none}}
 @keyframes breath{0%,100%{opacity:1} 50%{opacity:.45}}
 
 /* 모드 선택 */
-.modes{display:flex; gap:12px; padding:6px; border-radius:999px; background:rgba(10,14,36,.55); border:1px solid rgba(243,210,122,.3); margin-bottom:18px}
+.modes{display:flex; gap:12px; padding:6px; border-radius:999px; background:rgba(10,14,36,.55); border:1px solid rgba(243,210,122,.3); margin-bottom:16px}
 .modes button{font-family:var(--serif); font-weight:700; font-size:21px; color:#e9dcc0; background:transparent; border:0; border-radius:999px; padding:.55em 1.5em; cursor:pointer; transition:.25s; letter-spacing:.05em}
+.modes button:not(.active):not(:disabled):hover{background:rgba(243,210,122,.12); color:#fff1c1}
 .modes button kbd{font-family:var(--num-font); font-size:.8em; border:1px solid currentColor; border-radius:4px; padding:0 .4em; margin-right:.6em; opacity:.7}
 .modes button.active{color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#e2b558 60%,#c08a2c); box-shadow:0 4px 18px rgba(243,210,122,.35)}
-.modes button:disabled{cursor:default}
+.modes button:disabled{cursor:default; opacity:.6}
 
-footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:26px; padding:14px 26px 36px; font-size:17px; color:#d9cdb2}
-.remain b{font-family:var(--num-font); font-size:1.6em; color:var(--gold); margin:0 .15em}
+footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:26px; padding:12px 26px 34px; font-size:17px; color:#d9cdb2}
+.remain b{display:inline-block; font-family:var(--num-font); font-size:1.6em; color:var(--gold); margin:0 .15em; transition:transform .3s}
+.remain b.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35); color:#fff}}
 #hist{display:flex; gap:8px; overflow:hidden; align-items:center; min-height:34px; cursor:pointer; -webkit-mask:linear-gradient(90deg,#000 85%,transparent); mask:linear-gradient(90deg,#000 85%,transparent)}
 #hist .lbl{flex:none; color:var(--gold); font-family:'Cinzel',serif; letter-spacing:.15em; margin-right:6px}
 .chip{flex:none; font-family:var(--num-font); font-weight:600; font-size:1.15em; min-width:2.6em; text-align:center; padding:.18em .55em; border-radius:999px; border:1px solid rgba(243,210,122,.4); color:#f3e6c4; background:rgba(255,255,255,.04)}
-.chip.new{color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#d6a548); border-color:transparent}
+.chip.new{color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#d6a548); border-color:transparent; animation:chipin .5s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes chipin{from{transform:scale(0); opacity:0}}
 .sep{flex:none; width:1px; height:18px; background:rgba(243,210,122,.3)}
 .keys{display:flex; gap:16px; opacity:.75; white-space:nowrap}
 .keys span b{font-family:'Cinzel',serif; color:var(--gold); margin-right:4px}
@@ -148,6 +201,7 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
 <body>
 <div id="screen">
   <canvas id="snow"></canvas>
+  <div id="spot"></div>
   <div class="frame"></div>
   <div id="garland"></div>
 
@@ -159,9 +213,7 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
     </header>
 
     <main id="stage" title="클릭 또는 스페이스바로 추첨">
-      <div id="single" class="view">
-        <div class="ball idle"><div class="rays"></div><div class="ring"></div><div class="face"><span class="num">?</span></div></div>
-      </div>
+      <div id="single" class="view"></div>
       <div id="multi" class="view hidden"></div>
       <div id="msg"></div>
     </main>
@@ -184,6 +236,7 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
     </footer>
   </div>
 
+  <div id="flash"></div>
   <canvas id="fx"></canvas>
 
   <!-- 설정 -->
@@ -240,17 +293,25 @@ function sample(arr, k){ const a = arr.slice(); for (let i = a.length - 1; i > 0
 function range(){ const r = []; for (let n = state.min; n <= state.max; n++) r.push(n); return r; }
 function drawnSet(){ return new Set(state.rounds.flatMap(r => r.nums)); }
 function available(){ const all = range(); if (!state.noDup) return all; const d = drawnSet(); return all.filter(n => !d.has(n)); }
+const digitsCount = () => String(Math.max(9, state.max)).length;
 
 // ---------- 소리 (WebAudio 합성) ----------
 let ac = null, lastTick = 0;
 function audio(){ if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
 function tick(){
   if (!state.sound) return;
-  const now = performance.now(); if (now - lastTick < 38) return; lastTick = now;
+  const now = performance.now(); if (now - lastTick < 36) return; lastTick = now;
   const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
   o.type = 'triangle'; o.frequency.value = 1500 + Math.random() * 400;
   g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
   o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.05);
+}
+function clack(){
+  if (!state.sound) return;
+  const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.type = 'square'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.07);
+  g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.1);
 }
 function chime(big){
   if (!state.sound) return;
@@ -268,16 +329,57 @@ function chime(big){
   });
 }
 
-// ---------- 화면 구성 ----------
-function ballHTML(){ return '<div class="ball idle"><div class="rays"></div><div class="ring"></div><div class="face"><span class="num">?</span></div></div>'; }
+// ---------- 메달 + 다이얼 + 숫자 릴 ----------
+const CIRC = 2 * Math.PI * 52;
+function dialSVG(){
+  let t = '';
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * Math.PI * 2 - Math.PI / 2, mj = i % 5 === 0, r1 = mj ? 54.6 : 55.8, r2 = 58.6;
+    t += `<line class="tk${mj ? ' mj' : ''}" x1="${(60 + r1 * Math.cos(a)).toFixed(2)}" y1="${(60 + r1 * Math.sin(a)).toFixed(2)}" x2="${(60 + r2 * Math.cos(a)).toFixed(2)}" y2="${(60 + r2 * Math.sin(a)).toFixed(2)}"/>`;
+  }
+  return `<svg class="dial" viewBox="0 0 120 120">${t}<circle class="track" cx="60" cy="60" r="52"/>` +
+    `<circle class="prog" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="${CIRC.toFixed(2)}"/>` +
+    `<g class="dot"><circle cx="60" cy="8" r="1.8"/></g></svg>`;
+}
+function ballHTML(){
+  return `<div class="ball idle"><div class="rays"></div>${dialSVG()}<div class="ring"></div>` +
+    `<div class="face"><div class="scan"></div><span class="qmark">?</span><div class="reels"></div></div></div>`;
+}
+$('#single').innerHTML = ballHTML();
 $('#multi').innerHTML = [1,2,3,4,5].map(i => `<div class="slot">${ballHTML()}<div class="slot-label">No. ${i}</div></div>`).join('');
 
-function balls(){ return [...document.querySelectorAll(state.mode === 5 ? '#multi .ball' : '#single .ball')]; }
-function resetBalls(){ document.querySelectorAll('.ball').forEach(b => { b.className = 'ball idle'; b.querySelector('.num').textContent = '?'; }); }
+function buildReels(ball){
+  const L = digitsCount(), box = ball.querySelector('.reels');
+  if (box.children.length !== L) {
+    box.innerHTML = Array.from({ length: L }, () =>
+      `<div class="reel"><div class="strip">${[0,1,2,3,4,5,6,7,8,9,0].map(d => `<span>${d}</span>`).join('')}</div></div>`).join('');
+    box.style.fontSize = L > 3 ? `calc(var(--fs) * ${3 / L})` : '';
+  }
+  return [...box.children].map(el => ({ el, strip: el.firstElementChild }));
+}
+function setReel(r, p, v){
+  const m = ((p % 10) + 10) % 10;
+  r.strip.style.transform = `translateY(${(-m * 1.3).toFixed(4)}em)`;
+  const b = Math.min(5, Math.abs(v) / 7);
+  r.strip.style.filter = b > .3 ? `blur(${b.toFixed(1)}px)` : '';
+}
+function setDial(ball, prog){
+  const d = ball._dial || (ball._dial = { prog: ball.querySelector('.prog'), dot: ball.querySelector('.dot'), tks: [...ball.querySelectorAll('.tk')], lit: -1 });
+  d.prog.setAttribute('stroke-dashoffset', (CIRC * (1 - prog)).toFixed(2));
+  d.dot.setAttribute('transform', `rotate(${(prog * 360).toFixed(2)} 60 60)`);
+  const lit = Math.floor(prog * 60);
+  if (lit !== d.lit) { d.tks.forEach((t, i) => t.classList.toggle('on', i < lit)); d.lit = lit; }
+}
 
-function setMsg(kind){
+function balls(){ return [...document.querySelectorAll(state.mode === 5 ? '#multi .ball' : '#single .ball')]; }
+function resetBalls(){
+  document.querySelectorAll('.ball').forEach(b => { b.className = 'ball idle'; setDial(b, 0); });
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('done'));
+}
+
+function setMsg(kind, totalMs){
   const m = $('#msg');
-  if (kind === 'rolling') m.innerHTML = '<div class="rolling">DRAWING</div>';
+  if (kind === 'rolling') m.innerHTML = `<div class="rollwrap"><div class="rolling">DRAWING<i>.</i><i>.</i><i>.</i></div><div class="bar" style="--t:${totalMs}ms"><b></b></div></div>`;
   else if (kind === 'win') m.innerHTML = '<div class="congrats">축하합니다!</div>';
   else m.innerHTML = '<div class="hint"><kbd>SPACE</kbd> 를 눌러 추첨을 시작하세요</div>';
 }
@@ -295,47 +397,78 @@ function renderTexts(){
   $('#title').textContent = state.title; $('#subtitle').textContent = state.subtitle;
   document.title = `${state.title} · ${state.subtitle}`;
 }
-function renderCount(){
-  $('#remain').textContent = available().length;
+function renderCount(bump){
+  const r = $('#remain');
+  r.textContent = available().length;
+  if (bump) { r.classList.remove('bump'); void r.offsetWidth; r.classList.add('bump'); }
   $('#total').textContent = Math.max(0, state.max - state.min + 1);
   $('#soundKey').classList.toggle('off', !state.sound);
 }
-function renderHistory(){
+function renderHistory(bump){
   const h = $('#hist');
   if (!state.rounds.length) { h.innerHTML = '<span class="lbl">WINNERS</span><span style="opacity:.5">아직 추첨 기록이 없습니다</span>'; }
   else {
     const rs = state.rounds.slice().reverse();
     h.innerHTML = '<span class="lbl">WINNERS</span>' + rs.map((r, i) =>
-      r.nums.map(n => `<span class="chip ${i === 0 ? 'new' : ''}">${n}</span>`).join('')).join('<span class="sep"></span>');
+      r.nums.map((n, k) => `<span class="chip ${i === 0 && bump ? 'new' : (i === 0 ? 'new' : '')}" style="${i === 0 && bump ? `animation-delay:${k * 0.08}s` : 'animation:none'}">${n}</span>`).join('')).join('<span class="sep"></span>');
   }
   const list = $('#histList');
   list.innerHTML = state.rounds.length
     ? state.rounds.map((r, i) => `<div class="round"><div class="rn">${i + 1}회차</div><div class="nums">${r.nums.map(n => `<span class="chip">${n}</span>`).join('')}</div></div>`).reverse().join('')
     : '<div class="empty">아직 추첨 기록이 없습니다</div>';
-  renderCount();
+  renderCount(bump);
 }
 
-// ---------- 추첨 ----------
+// ---------- 추첨 애니메이션: 자릿수별 릴이 돌다가 왼쪽부터 차례로 멈춤 ----------
+const easeOutBack = (x, s = 1.3) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
 function rollBall(ball, start, stopAt, final){
   return new Promise(res => {
-    const numEl = ball.querySelector('.num');
-    const span = state.max - state.min + 1;
+    const reels = buildReels(ball), L = reels.length;
+    const digs = String(final).padStart(L, '0').split('').map(Number);
+    const LOCK = Math.min(700, stopAt * 0.45), STEP = Math.min(350, stopAt * 0.2), S = 1.3;
+    reels.forEach((r, j) => {
+      r.el.classList.remove('lead', 'lock');
+      r.p = Math.random() * 10; r.v = 0; r.done = false; r.locking = false;
+      r.vmax = 24 + j * 5 + Math.random() * 4;
+      r.lockEnd = stopAt - (L - 1 - j) * STEP; r.lockStart = r.lockEnd - LOCK; r.d = digs[j];
+      setReel(r, r.p, 0);
+    });
     ball.className = 'ball rolling';
-    let last = 0, cur = null;
-    const slowFor = Math.min(1200, stopAt * 0.6);
+    setDial(ball, 0);
+    let prev = start, lastDigit = null;
     function frame(now){
-      const el = now - start;
-      if (el >= stopAt) {
-        numEl.textContent = final;
+      const el = now - start, dt = Math.max(0, (now - prev) / 1000); prev = now;
+      reels.forEach(r => {
+        if (r.done) return;
+        if (el < r.lockStart) {
+          r.v = r.vmax * Math.min(1, el / 260);
+          r.p += r.v * dt; setReel(r, r.p, r.v);
+        } else {
+          if (!r.locking) {
+            r.locking = true; r.p0 = r.p;
+            let pT = Math.ceil(r.p0 + r.vmax * (LOCK / 1000) / (S + 3));
+            while (((pT % 10) + 10) % 10 !== r.d) pT++;
+            r.pT = pT;
+          }
+          const u = Math.min(1, (el - r.lockStart) / LOCK);
+          const np = r.p0 + (r.pT - r.p0) * easeOutBack(u, S);
+          const v = dt > 0 ? (np - r.p) / dt : 0;
+          r.p = np; setReel(r, r.p, v);
+          if (u >= 1) {
+            r.done = true; setReel(r, r.pT, 0);
+            r.el.classList.add('lock'); clack();
+          }
+        }
+      });
+      // 가장 오른쪽(아직 도는) 릴의 숫자가 바뀔 때마다 틱 소리
+      const act = [...reels].reverse().find(r => !r.done);
+      if (act) { const dg = Math.floor(act.p); if (dg !== lastDigit) { lastDigit = dg; tick(); } }
+      setDial(ball, Math.min(1, el / stopAt));
+      if (reels.every(r => r.done) && el >= stopAt) {
+        setDial(ball, 1);
+        reels.forEach((r, j) => { if (j < L - 1 && digs.slice(0, j + 1).every(d => d === 0)) r.el.classList.add('lead'); });
         ball.className = 'ball'; void ball.offsetWidth; ball.classList.add('win');
         res(); return;
-      }
-      let iv = 45;
-      if (el > stopAt - slowFor) { const q = (el - (stopAt - slowFor)) / slowFor; iv = 45 + q * q * 230; }
-      if (now - last >= iv) {
-        last = now; let n;
-        do { n = state.min + rnd(span); } while (n === cur && span > 1);
-        cur = n; numEl.textContent = n; tick();
       }
       requestAnimationFrame(frame);
     }
@@ -353,23 +486,26 @@ async function draw(){
     return;
   }
   audio();
-  rolling = true;
+  rolling = true; document.body.classList.add('drawing');
   document.querySelectorAll('.modes button').forEach(b => b.disabled = true);
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('done'));
   const picks = sample(avail, need);
   const bs = balls();
-  const D = Math.max(0.3, +state.duration) * 1000, G = Math.max(0, +state.gap) * 1000;
-  setMsg('rolling');
+  const D = Math.max(0.5, +state.duration) * 1000, G = Math.max(0, +state.gap) * 1000;
+  setMsg('rolling', D + (need - 1) * G);
   const start = performance.now();
   await Promise.all(bs.map((b, i) =>
     rollBall(b, start, D + i * G, picks[i]).then(() => {
       const last = i === need - 1;
       chime(last); burstAt(b, last ? 1 : 0.55);
+      b.closest('.slot')?.classList.add('done');
+      const f = $('#flash'); if (last) { f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
     })
   ));
   state.rounds.push({ mode: need, nums: picks, t: Date.now() });
-  save(); renderHistory();
+  save(); renderHistory(true);
   setMsg('win'); rain(need === 5 ? 240 : 170);
-  rolling = false;
+  rolling = false; document.body.classList.remove('drawing');
   document.querySelectorAll('.modes button').forEach(b => b.disabled = false);
 }
 
@@ -409,10 +545,27 @@ function fit(){
 }
 addEventListener('resize', fit); fit();
 
-// ---------- 눈 + 반짝이 / 꽃가루 ----------
+// ---------- 마우스 반응 (조명 + 기울기) / 커서 자동 숨김 ----------
+let hideT;
+screenEl.addEventListener('mousemove', e => {
+  const s = screenEl.getBoundingClientRect();
+  const x = (e.clientX - s.left) / s.width, y = (e.clientY - s.top) / s.height;
+  screenEl.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+  screenEl.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  const st = $('#stage');
+  st.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
+  st.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
+  document.body.classList.remove('nocursor'); clearTimeout(hideT);
+  hideT = setTimeout(() => document.body.classList.add('nocursor'), 2500);
+});
+screenEl.addEventListener('mouseleave', () => { const st = $('#stage'); st.style.setProperty('--rx', '0deg'); st.style.setProperty('--ry', '0deg'); });
+
+// ---------- 배경: 눈 + 반짝이 + 떠다니는 숫자 / 꽃가루 ----------
 const flakes = Array.from({ length: 190 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 2.4, vy: .25 + Math.random() * .8, ph: Math.random() * 6.28, a: .25 + Math.random() * .55 }));
 const sparks = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H * .9, s: 1.5 + Math.random() * 3, ph: Math.random() * 6.28, sp: .01 + Math.random() * .03 }));
-let parts = [];
+function newFloat(init){ return { x: 60 + Math.random() * (W - 120), y: init ? Math.random() * H : H + 80, s: 24 + Math.random() * 80, v: .18 + Math.random() * .45, a: .018 + Math.random() * .03, n: state.min + rnd(Math.max(1, state.max - state.min + 1)), t: Math.random() * 6 }; }
+const floats = Array.from({ length: 26 }, () => newFloat(true));
+let parts = [], boost = 1;
 
 const CONF = ['#f3d27a','#ffe9a8','#c9972f','#ffffff','#e63946','#b3122e','#d9dbe8','#f6b9c2'];
 function burst(x, y, n, power){
@@ -435,7 +588,20 @@ function rain(n){
 let tPrev = performance.now();
 function loop(now){
   const dt = Math.min(3, (now - tPrev) / 16.67); tPrev = now;
+  boost += ((rolling ? 7 : 1) - boost) * Math.min(1, .05 * dt);
   sx.clearRect(0, 0, W, H);
+  // 떠다니는 숫자 (추첨 중엔 빨라지고 숫자가 계속 바뀜)
+  sx.textAlign = 'center';
+  const span = Math.max(1, state.max - state.min + 1);
+  for (const f of floats) {
+    f.y -= f.v * boost * dt;
+    if (f.y < -100) Object.assign(f, newFloat(false));
+    if (rolling) { f.t += dt; if (f.t > 3) { f.t = Math.random() * 1.5; f.n = state.min + rnd(span); } }
+    sx.globalAlpha = Math.min(.1, f.a * (1 + (boost - 1) * .22));
+    sx.fillStyle = '#f6dc8e';
+    sx.font = `700 ${f.s.toFixed(0)}px Oswald, Impact, sans-serif`;
+    sx.fillText(f.n, f.x, f.y);
+  }
   for (const f of flakes) {
     f.y += f.vy * dt; f.ph += .01 * dt; f.x += Math.sin(f.ph) * .35 * dt;
     if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
