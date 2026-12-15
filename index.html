@@ -3,213 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 송년의 밤 · 행운권 추첨</title>
+<title>2026 송년감사예배 · 행운권 추첨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Cinzel:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    FHD 1920 x 1080 가로 화면 고정 (창 크기에 맞춰 비율 유지 확대·축소)
+   컬러: 밤하늘 네이비 + 샴페인 골드 + 크림 (2026 송년감사예배 포스터 톤)
    ========================================================= */
 :root{
-  --gold:#f3d27a; --gold-l:#fff1c1; --gold-d:#b8862b;
+  --navy0:#0a1022; --navy1:#121a35; --navy2:#1c2650; --navy3:#27335f;
+  --champ:#e6cf9f; --champ-l:#f6e9cb; --champ-d:#b08a4a; --cream:#f7f0e1;
+  --ink:#172045;
   --num-font:'Oswald','Impact','Arial Narrow',sans-serif;
-  --serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
-  --goldtext:linear-gradient(180deg,#fffbe8 0%,#f6dc8e 48%,#c99031 100%);
+  --serif:'Noto Serif KR','AppleMyungjo',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --latin:'Cormorant Garamond','Times New Roman',serif;
+  --champtext:linear-gradient(180deg,#fbf1d8 0%,#e8d1a1 55%,#c7a467 100%);
+  --inktext:linear-gradient(180deg,#2e3a70 0%,#172045 60%,#0f1633 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden}
-html{background:#060917}
-body{color:#fff; font-family:var(--serif); user-select:none; -webkit-user-select:none;
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 118%, rgba(150,22,52,.55), transparent 70%),
-    radial-gradient(ellipse 90% 70% at 50% -10%, #1f2f66 0%, #0b1230 50%, #060917 85%);
-  background-color:#060917}
+html{background:var(--navy0)}
+body{color:#fff; font-family:var(--sans); user-select:none; -webkit-user-select:none;
+  background:linear-gradient(180deg,#090e1f 0%,#111934 38%,#1b2549 72%,#24305b 100%)}
 body.nocursor, body.nocursor *{cursor:none !important}
 
 #screen{position:absolute; left:50%; top:50%; width:1920px; height:1080px; overflow:hidden;
   transform-origin:50% 50%; transform:translate(-50%,-50%) scale(var(--s,1))}
 canvas{position:absolute; left:0; top:0; width:1920px; height:1080px; pointer-events:none}
-#snow{z-index:0}
+#sky{z-index:0}
 #fx{z-index:20}
 #spot{position:absolute; inset:0; z-index:3; pointer-events:none;
-  background:radial-gradient(520px circle at var(--mx,50%) var(--my,45%), rgba(255,220,150,.07), transparent 65%)}
+  background:radial-gradient(480px circle at var(--mx,40%) var(--my,45%), rgba(246,233,203,.05), transparent 65%)}
 #flash{position:absolute; inset:0; z-index:19; pointer-events:none; opacity:0;
-  background:radial-gradient(circle at 50% 50%, rgba(255,244,215,.28), rgba(255,214,140,.06) 38%, transparent 62%)}
+  background:radial-gradient(circle at 38.5% 55%, rgba(255,248,228,.26), rgba(246,233,203,.05) 36%, transparent 60%)}
 #flash.go{animation:flash .6s ease-out}
 @keyframes flash{0%{opacity:1} 100%{opacity:0}}
 
-/* 금색 액자 테두리 */
-.frame{position:absolute; inset:16px; border:1px solid rgba(243,210,122,.38); border-radius:6px; pointer-events:none; z-index:1}
-.frame::after{content:""; position:absolute; inset:7px; border:1px solid rgba(243,210,122,.16); border-radius:4px}
+/* 마을 실루엣 */
+#town{position:absolute; left:0; bottom:0; width:1920px; height:240px; z-index:2; pointer-events:none}
+#town svg{display:block}
 
-/* 전구 가랜드 */
-#garland{position:absolute; top:0; left:0; right:0; height:90px; z-index:2; pointer-events:none}
-#garland svg{position:absolute; inset:0; width:100%; height:100%}
-.bulb{position:absolute; width:12px; height:17px; margin-left:-6px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
-  background:var(--c); box-shadow:0 0 9px 2px var(--c), 0 0 24px 7px var(--g);
-  animation:twinkle var(--d) ease-in-out infinite; animation-delay:var(--dl)}
-.bulb::before{content:""; position:absolute; top:-4px; left:3.5px; width:5px; height:5px; background:#3a3324; border-radius:1px}
-@keyframes twinkle{0%,100%{opacity:1; filter:brightness(1.15)} 50%{opacity:.35; filter:brightness(.7)}}
-body.drawing .bulb{animation-duration:.45s}
+/* 모서리 뽑기번호 티켓 */
+#ticket{position:absolute; right:0; bottom:0; width:290px; height:290px; z-index:4; pointer-events:none;
+  background:linear-gradient(135deg,transparent 50%, #f3ead6 50%); filter:drop-shadow(-6px -6px 18px rgba(0,0,0,.35))}
+#ticket::before{content:""; position:absolute; inset:0; background:linear-gradient(135deg,transparent calc(50% + 14px), rgba(176,138,74,.55) calc(50% + 14px), rgba(176,138,74,.55) calc(50% + 15px), transparent calc(50% + 15px))}
+#ticket .t{position:absolute; left:200px; top:200px; transform:translate(-50%,-50%) rotate(-45deg); color:#a88246; font-family:var(--serif); font-size:26px; font-weight:500; letter-spacing:.24em; padding-left:.24em; white-space:nowrap}
+#ticket .n{position:absolute; left:240px; top:240px; transform:translate(-50%,-50%) rotate(-45deg); color:#a88246; font-family:var(--latin); font-style:italic; font-weight:600; font-size:19px; letter-spacing:.06em; white-space:nowrap}
+#ticket .n span{display:inline-block; min-width:70px; font-style:normal; border-bottom:1px solid #a88246; margin-left:6px; text-align:center; font-family:var(--num-font); font-size:20px; color:#7d5f2e}
 
-#app{position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center}
+/* 왼쪽(무대) 영역 */
+#left{position:absolute; left:40px; top:0; width:1400px; bottom:0; z-index:5; display:flex; flex-direction:column; align-items:center}
 
-header{text-align:center; padding-top:84px}
-.eyebrow{font-family:'Cinzel',serif; letter-spacing:.55em; color:var(--gold); font-size:21px; opacity:.9; margin-bottom:6px; padding-left:.55em}
-h1{font-size:92px; font-weight:900; line-height:1.12; letter-spacing:.02em;
-  background:linear-gradient(180deg,#fffbe9 0%,#f6dc8e 42%,#d6a548 70%,#a8771f 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 4px 22px rgba(243,210,122,.28))}
-.sub{display:inline-flex; align-items:center; gap:.9em; margin-top:4px; color:#f6e7c1; font-weight:500;
-  font-size:33px; letter-spacing:.32em; padding-left:.32em}
-.sub::before,.sub::after{content:""; width:96px; height:1px; background:linear-gradient(90deg,transparent,var(--gold))}
-.sub::after{background:linear-gradient(90deg,var(--gold),transparent)}
+/* 큰 별 */
+#star{position:absolute; left:50%; top:62px; width:0; height:0; z-index:0; pointer-events:none}
+#star .glow{position:absolute; left:-150px; top:-150px; width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,246,222,.35) 0%, rgba(246,233,203,.12) 28%, transparent 65%); animation:breathe 4s ease-in-out infinite}
+#star .core{position:absolute; left:-7px; top:-7px; width:14px; height:14px; border-radius:50%; background:#fff;
+  box-shadow:0 0 10px 4px #fff, 0 0 30px 10px rgba(255,240,210,.75), 0 0 70px 24px rgba(246,225,180,.3)}
+#star .r{position:absolute; background:linear-gradient(var(--dir), transparent, rgba(255,250,236,.95) 50%, transparent)}
+#star .v{--dir:180deg; left:-1px; top:-70px; width:2px; height:260px}
+#star .h{--dir:90deg; left:-170px; top:-1px; width:340px; height:1.6px}
+#star .d1,#star .d2{--dir:90deg; left:-38px; top:-.5px; width:76px; height:1px; opacity:.75}
+#star .d1{transform:rotate(45deg)} #star .d2{transform:rotate(-45deg)}
+@keyframes breathe{0%,100%{transform:scale(1); opacity:.9} 50%{transform:scale(1.12); opacity:1}}
+body.drawing #star .glow{animation-duration:.6s}
 
-main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding-top:30px; cursor:pointer; min-height:0}
+header{position:relative; z-index:1; text-align:center; padding-top:112px}
+.year{font-family:var(--latin); font-weight:500; font-size:66px; line-height:1; letter-spacing:.08em;
+  background:var(--champtext); -webkit-background-clip:text; background-clip:text; color:transparent}
+.eyebrow{font-family:'Montserrat',sans-serif; font-weight:400; font-size:14px; letter-spacing:.42em; color:#d9cfbd; margin-top:14px; padding-left:.42em}
+h1{font-family:var(--serif); font-weight:500; font-size:72px; line-height:1.18; letter-spacing:.12em; padding-left:.12em; margin-top:6px;
+  background:var(--champtext); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(230,207,159,.18))}
+.rule{width:96px; height:1px; margin:12px auto 0; background:linear-gradient(90deg,transparent,var(--champ-d),transparent)}
+.sub{margin-top:10px; font-family:var(--sans); font-weight:500; font-size:25px; letter-spacing:.38em; padding-left:.38em; color:#f1eadb}
+
+main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding-top:26px; cursor:pointer; min-height:0}
 .view{display:flex; align-items:center; justify-content:center;
   transform:perspective(1600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .4s ease-out}
 .view.hidden{display:none}
-#multi{gap:66px}
-.slot{display:flex; flex-direction:column; align-items:center; gap:46px}
-.slot-label{font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.2em; font-size:21px; opacity:.85; transition:.3s}
-.slot.done .slot-label{opacity:1; text-shadow:0 0 12px rgba(255,214,120,.8)}
+#multi{gap:54px}
+.slot{display:flex; flex-direction:column; align-items:center; gap:40px}
+.slot-label{font-family:var(--latin); font-style:italic; font-weight:600; color:var(--champ); letter-spacing:.12em; font-size:23px; opacity:.8; transition:.3s}
+.slot.done .slot-label{opacity:1; text-shadow:0 0 12px rgba(246,233,203,.7)}
 
-/* 번호 메달 */
+/* 번호 메달 (크림 티켓 톤) */
 .ball{position:relative; width:var(--size); height:var(--size); border-radius:50%; flex:none; transition:transform .3s}
-#single .ball{--size:390px; --fs:168px}
-#multi .ball{--size:270px; --fs:108px}
+#single .ball{--size:350px; --fs:146px}
+#multi .ball{--size:206px; --fs:84px}
 .ball.idle:hover{transform:scale(1.035)}
-.ball .rays{position:absolute; inset:-48%; border-radius:50%; opacity:0; transition:opacity .5s;
-  background:repeating-conic-gradient(from 0deg, rgba(255,226,150,.22) 0deg 5deg, transparent 5deg 15deg);
+.ball .rays{position:absolute; inset:-50%; border-radius:50%; opacity:0; transition:opacity .5s;
+  background:repeating-conic-gradient(from 0deg, rgba(250,238,210,.2) 0deg 4deg, transparent 4deg 15deg);
   -webkit-mask:radial-gradient(circle, #000 28%, transparent 68%); mask:radial-gradient(circle, #000 28%, transparent 68%)}
-.ball.win .rays{opacity:1; animation:spin 16s linear infinite}
+.ball.win .rays{opacity:1; animation:spin 18s linear infinite}
 .ball .ring{position:absolute; inset:0; border-radius:50%;
-  background:conic-gradient(from 0deg,#7a5514,#f3d27a,#fff3c4,#c9972f,#7a5514,#f3d27a,#fff3c4,#c9972f,#7a5514);
-  box-shadow:0 0 40px rgba(243,210,122,.3), 0 24px 70px rgba(0,0,0,.55); transition:box-shadow .4s}
+  background:conic-gradient(from 0deg,#8c6a35,#e9d3a3,#fff6dc,#c8a368,#8c6a35,#e9d3a3,#fff6dc,#c8a368,#8c6a35);
+  box-shadow:0 0 36px rgba(230,207,159,.25), 0 24px 60px rgba(0,0,0,.45); transition:box-shadow .4s}
 .ball.rolling .ring{animation:spin .55s linear infinite}
-.ball.win .ring{box-shadow:0 0 70px rgba(255,220,130,.75), 0 0 160px rgba(255,200,90,.35), 0 24px 70px rgba(0,0,0,.55)}
-.ball .face{position:absolute; inset:5.5%; border-radius:50%; display:grid; place-items:center; overflow:hidden;
-  background:radial-gradient(circle at 50% 28%, #8a1d3e 0%, #521027 42%, #22060f 100%);
-  box-shadow:inset 0 10px 34px rgba(0,0,0,.65), inset 0 -8px 24px rgba(255,200,120,.10)}
+.ball.win .ring{box-shadow:0 0 60px rgba(250,235,200,.7), 0 0 140px rgba(240,215,160,.3), 0 24px 60px rgba(0,0,0,.45)}
+.ball .face{position:absolute; inset:5%; border-radius:50%; display:grid; place-items:center; overflow:hidden;
+  background:radial-gradient(circle at 50% 30%, #fffbf2 0%, #f6eddb 52%, #e6d5b1 100%);
+  box-shadow:inset 0 8px 22px rgba(120,88,40,.28), inset 0 -6px 14px rgba(255,255,255,.55)}
 .ball .face::before{content:""; position:absolute; inset:0; border-radius:50%; z-index:2; pointer-events:none;
-  background:radial-gradient(ellipse 60% 28% at 50% 14%, rgba(255,255,255,.2), transparent 70%)}
-.ball .face::after{content:""; position:absolute; inset:4%; border-radius:50%; border:1px dashed rgba(243,210,122,.28)}
-/* 회전 중 스캔 라인 */
+  background:radial-gradient(ellipse 60% 26% at 50% 12%, rgba(255,255,255,.6), transparent 70%)}
+.ball .face::after{content:""; position:absolute; inset:4.5%; border-radius:50%; border:1px dashed rgba(176,138,74,.5)}
+.ball .nolabel{position:absolute; top:15%; left:0; right:0; text-align:center; z-index:1; font-family:var(--latin); font-style:italic; font-weight:600;
+  font-size:calc(var(--fs) * .19); letter-spacing:.12em; color:#ad8747}
 .ball .scan{position:absolute; inset:0; border-radius:50%; opacity:0; z-index:1;
-  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,214,120,.18) 40deg, transparent 80deg)}
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(176,138,74,.16) 40deg, transparent 80deg)}
 .ball.rolling .scan{opacity:1; animation:spin .9s linear infinite}
 
-/* 물음표 / 숫자 릴 */
-.qmark{position:relative; z-index:1; font-family:var(--num-font); font-weight:700; font-size:var(--fs); line-height:1;
-  background:var(--goldtext); -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.55}
+.qmark{position:relative; z-index:1; font-family:var(--num-font); font-weight:600; font-size:var(--fs); line-height:1; color:rgba(23,32,69,.28); margin-top:.12em}
 .ball:not(.idle) .qmark{display:none}
-.reels{position:relative; z-index:1; display:flex; font-family:var(--num-font); font-weight:700; font-size:var(--fs);
-  font-variant-numeric:tabular-nums; filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}
+.reels{position:relative; z-index:1; display:flex; margin-top:.1em; font-family:var(--num-font); font-weight:700; font-size:var(--fs);
+  font-variant-numeric:tabular-nums; filter:drop-shadow(0 2px 3px rgba(80,60,20,.25))}
 .ball.idle .reels{display:none}
-.reel{width:.58em; height:1.3em; overflow:hidden; transition:width .45s cubic-bezier(.3,.7,.3,1), opacity .35s;
-  -webkit-mask:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
-  mask:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+.reel{width:.58em; height:1.3em; overflow:hidden; transition:width .4s cubic-bezier(.3,.7,.3,1), opacity .3s;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  mask:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .reel.lead{width:0; opacity:0}
 .strip{display:flex; flex-direction:column; will-change:transform}
 .strip span{display:block; height:1.3em; line-height:1.3em; text-align:center;
-  background:var(--goldtext); -webkit-background-clip:text; background-clip:text; color:transparent}
-.reel.lock{animation:lock .35s ease-out}
-@keyframes lock{0%{filter:brightness(2.2)} 100%{filter:none}}
+  background:var(--inktext); -webkit-background-clip:text; background-clip:text; color:transparent}
+.reel.lock{animation:lock .3s ease-out}
+@keyframes lock{0%{transform:scale(1.18)} 100%{transform:none}}
 
-/* 카운트 다이얼 (눈금 + 진행 링) */
+/* 카운트 다이얼 */
 .dial{position:absolute; left:-12%; top:-12%; width:124%; height:124%; overflow:visible; pointer-events:none}
-.dial .tk{stroke:rgba(243,210,122,.2); stroke-width:.45; stroke-linecap:round; transition:stroke .25s}
-.dial .tk.mj{stroke-width:.85; stroke:rgba(243,210,122,.36)}
-.dial .tk.on{stroke:#ffe7a0}
-.dial .track{fill:none; stroke:rgba(243,210,122,.10); stroke-width:1.1}
-.dial .prog{fill:none; stroke:#f6d27a; stroke-width:1.4; stroke-linecap:round; filter:drop-shadow(0 0 1.5px rgba(255,214,110,.9))}
+.dial .tk{stroke:rgba(230,207,159,.2); stroke-width:.45; stroke-linecap:round; transition:stroke .2s}
+.dial .tk.mj{stroke-width:.85; stroke:rgba(230,207,159,.36)}
+.dial .tk.on{stroke:#f8ebc9}
+.dial .track{fill:none; stroke:rgba(230,207,159,.10); stroke-width:1.1}
+.dial .prog{fill:none; stroke:#f1dcae; stroke-width:1.4; stroke-linecap:round; filter:drop-shadow(0 0 1.5px rgba(255,240,200,.9))}
 .dial .dot{opacity:0; transition:opacity .3s}
-.dial .dot circle{fill:#fff6d6; filter:drop-shadow(0 0 2px #ffd36b) drop-shadow(0 0 5px #ffb43c)}
+.dial .dot circle{fill:#fffaf0; filter:drop-shadow(0 0 2px #fff2cf) drop-shadow(0 0 5px #f0cf8a)}
 .ball.rolling .dial .dot{opacity:1}
-.ball.win .dial .tk{stroke:#ffe7a0}
+.ball.win .dial .tk{stroke:#f8ebc9}
 .ball.win .dial{animation:dialpulse 1.8s ease-in-out infinite}
-@keyframes dialpulse{0%,100%{opacity:1} 50%{opacity:.55}}
+@keyframes dialpulse{0%,100%{opacity:1} 50%{opacity:.5}}
 
-.ball.win{animation:pop .75s cubic-bezier(.2,1.7,.4,1)}
-@keyframes pop{0%{transform:scale(.86)} 60%{transform:scale(1.1)} 100%{transform:scale(1)}}
+.ball.win{animation:pop .7s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{0%{transform:scale(.88)} 60%{transform:scale(1.08)} 100%{transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-#msg{height:96px; display:grid; place-items:center; text-align:center}
-#msg .hint{font-size:28px; color:#f3e6c4; letter-spacing:.12em; animation:breath 2.2s ease-in-out infinite}
-#msg .hint kbd{font-family:'Cinzel',serif; font-weight:700; color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#d6a548);
-  padding:.12em .7em; border-radius:6px; margin:0 .3em; letter-spacing:.15em; box-shadow:0 3px 0 #7a5514}
-#msg .rollwrap{display:flex; flex-direction:column; align-items:center; gap:16px}
-#msg .rolling{font-family:'Cinzel',serif; color:var(--gold); letter-spacing:.6em; font-size:26px; padding-left:.6em}
-#msg .rolling i{display:inline-block; width:.35em; animation:dots 1s infinite; font-style:normal}
-#msg .rolling i:nth-child(2){animation-delay:.2s} #msg .rolling i:nth-child(3){animation-delay:.4s}
-@keyframes dots{0%,100%{opacity:.15} 50%{opacity:1}}
-#msg .bar{position:relative; width:440px; height:4px; border-radius:4px; background:rgba(243,210,122,.15); overflow:visible}
-#msg .bar b{position:absolute; left:0; top:0; display:block; height:100%; width:0; border-radius:4px;
-  background:linear-gradient(90deg,#9c6c1d,#fff1c1); box-shadow:0 0 12px #ffd36b; animation:fill var(--t) linear forwards}
-#msg .bar b::after{content:""; position:absolute; right:-5px; top:-4px; width:12px; height:12px; border-radius:50%; background:#fff6d6; box-shadow:0 0 12px 3px #ffc95e}
+#msg{height:84px; display:grid; place-items:center; text-align:center}
+#msg .hint{font-size:25px; color:#e9e2d2; letter-spacing:.12em; animation:breath 2.4s ease-in-out infinite}
+#msg .hint kbd{font-family:'Montserrat',sans-serif; font-weight:500; font-size:.8em; color:var(--ink); background:linear-gradient(180deg,#fbf3e1,#e2cb98);
+  padding:.25em .9em; border-radius:6px; margin:0 .35em; letter-spacing:.2em; box-shadow:0 3px 0 #9c7a42}
+#msg .rollwrap{display:flex; flex-direction:column; align-items:center; gap:14px}
+#msg .rolling{font-family:'Montserrat',sans-serif; color:var(--champ); letter-spacing:.6em; font-size:20px; padding-left:.6em}
+#msg .bar{position:relative; width:420px; height:3px; border-radius:3px; background:rgba(230,207,159,.15)}
+#msg .bar b{position:absolute; left:0; top:0; display:block; height:100%; width:0; border-radius:3px;
+  background:linear-gradient(90deg,#9c7a42,#fbf1d8); box-shadow:0 0 10px #f0d79f; animation:fill var(--t) linear forwards}
+#msg .bar b::after{content:""; position:absolute; right:-5px; top:-4.5px; width:12px; height:12px; border-radius:50%; background:#fffaf0; box-shadow:0 0 12px 3px #f0cf8a}
 @keyframes fill{to{width:100%}}
-#msg .congrats{font-weight:900; font-size:70px; line-height:1.2; letter-spacing:.12em; color:#fff3cf;
-  text-shadow:0 0 18px rgba(255,214,120,.7), 0 0 50px rgba(255,170,60,.35); animation:congrats .8s cubic-bezier(.2,1.5,.4,1)}
-@keyframes congrats{0%{opacity:0; transform:scale(.6) translateY(10px)} 100%{opacity:1; transform:none}}
+#msg .congrats{font-family:var(--serif); font-weight:600; font-size:60px; line-height:1.2; letter-spacing:.16em; padding-left:.16em;
+  background:var(--champtext); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 16px rgba(246,225,180,.45)); animation:congrats .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes congrats{0%{opacity:0; transform:scale(.7) translateY(8px)} 100%{opacity:1; transform:none}}
 @keyframes breath{0%,100%{opacity:1} 50%{opacity:.45}}
 
 /* 모드 선택 */
-.modes{display:flex; gap:12px; padding:6px; border-radius:999px; background:rgba(10,14,36,.55); border:1px solid rgba(243,210,122,.3); margin-bottom:16px}
-.modes button{font-family:var(--serif); font-weight:700; font-size:21px; color:#e9dcc0; background:transparent; border:0; border-radius:999px; padding:.55em 1.5em; cursor:pointer; transition:.25s; letter-spacing:.05em}
-.modes button:not(.active):not(:disabled):hover{background:rgba(243,210,122,.12); color:#fff1c1}
-.modes button kbd{font-family:var(--num-font); font-size:.8em; border:1px solid currentColor; border-radius:4px; padding:0 .4em; margin-right:.6em; opacity:.7}
-.modes button.active{color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#e2b558 60%,#c08a2c); box-shadow:0 4px 18px rgba(243,210,122,.35)}
-.modes button:disabled{cursor:default; opacity:.6}
+.modes{position:relative; z-index:6; display:flex; gap:10px; padding:6px; border-radius:999px; background:rgba(10,15,32,.6); border:1px solid rgba(230,207,159,.3); margin-bottom:14px}
+.modes button{font-family:var(--sans); font-weight:500; font-size:20px; color:#e3dac6; background:transparent; border:0; border-radius:999px; padding:.55em 1.5em; cursor:pointer; transition:.25s; letter-spacing:.06em}
+.modes button:not(.active):not(:disabled):hover{background:rgba(230,207,159,.12); color:#fff}
+.modes button kbd{font-family:'Montserrat',sans-serif; font-size:.75em; border:1px solid currentColor; border-radius:4px; padding:0 .45em; margin-right:.6em; opacity:.7}
+.modes button.active{color:var(--ink); font-weight:700; background:linear-gradient(180deg,#fbf3e1,#e6d2a6 60%,#cfb27a); box-shadow:0 4px 18px rgba(230,207,159,.3)}
+.modes button:disabled{cursor:default; opacity:.65}
 
-footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:26px; padding:12px 26px 34px; font-size:17px; color:#d9cdb2}
-.remain b{display:inline-block; font-family:var(--num-font); font-size:1.6em; color:var(--gold); margin:0 .15em; transition:transform .3s}
+footer{position:relative; z-index:6; width:1340px; display:flex; justify-content:space-between; align-items:center; padding:4px 10px 30px; font-size:16px; color:#e4dccb;
+  text-shadow:0 0 6px #0a0f20, 0 0 12px #0a0f20, 0 0 18px #0a0f20}
+.remain b{display:inline-block; font-family:var(--num-font); font-weight:600; font-size:1.6em; color:var(--champ-l); margin:0 .2em}
 .remain b.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.35); color:#fff}}
-#hist{display:flex; gap:8px; overflow:hidden; align-items:center; min-height:34px; cursor:pointer; -webkit-mask:linear-gradient(90deg,#000 85%,transparent); mask:linear-gradient(90deg,#000 85%,transparent)}
-#hist .lbl{flex:none; color:var(--gold); font-family:'Cinzel',serif; letter-spacing:.15em; margin-right:6px}
-.chip{flex:none; font-family:var(--num-font); font-weight:600; font-size:1.15em; min-width:2.6em; text-align:center; padding:.18em .55em; border-radius:999px; border:1px solid rgba(243,210,122,.4); color:#f3e6c4; background:rgba(255,255,255,.04)}
-.chip.new{color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#d6a548); border-color:transparent; animation:chipin .5s cubic-bezier(.2,1.6,.4,1) backwards}
-@keyframes chipin{from{transform:scale(0); opacity:0}}
-.sep{flex:none; width:1px; height:18px; background:rgba(243,210,122,.3)}
-.keys{display:flex; gap:16px; opacity:.75; white-space:nowrap}
-.keys span b{font-family:'Cinzel',serif; color:var(--gold); margin-right:4px}
+.keys{display:flex; gap:16px; opacity:.85; white-space:nowrap}
+.keys span b{font-family:'Montserrat',sans-serif; font-weight:500; color:var(--champ); margin-right:5px; font-size:.9em}
 .keys .off{opacity:.45; text-decoration:line-through}
 
-/* 패널 */
-.overlay{position:absolute; inset:0; z-index:30; display:none; place-items:center; background:rgba(3,5,14,.65)}
-.overlay.open{display:grid}
-.panel{width:600px; max-height:900px; overflow:auto; padding:34px 38px; border-radius:16px; background:linear-gradient(180deg,#141b3d,#0c1028); border:1px solid rgba(243,210,122,.45); box-shadow:0 30px 80px rgba(0,0,0,.6); user-select:text}
-.panel h2{font-size:24px; color:var(--gold); margin-bottom:20px; letter-spacing:.08em}
-.field{display:grid; grid-template-columns:150px 1fr; align-items:center; gap:12px; margin-bottom:12px; font-size:16px; color:#e9dcc0}
-.field input[type=text],.field input[type=number]{width:100%; font:inherit; color:#fff; background:rgba(255,255,255,.06); border:1px solid rgba(243,210,122,.3); border-radius:8px; padding:9px 11px}
-.field input[type=checkbox]{width:19px; height:19px; accent-color:#d6a548}
-.row{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
-.btn{font:inherit; font-size:15px; font-weight:700; cursor:pointer; border-radius:8px; padding:10px 17px; border:1px solid rgba(243,210,122,.45); color:#f3e6c4; background:transparent}
-.btn.gold{color:#2a0a12; background:linear-gradient(180deg,#fff1c1,#d6a548); border-color:transparent}
-.btn.danger{border-color:rgba(230,80,90,.6); color:#ffb3b8}
-.note{font-size:13.5px; color:#a99f8a; margin-top:16px; line-height:1.6}
-.round{display:flex; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid rgba(243,210,122,.12); font-size:17px}
-.round .rn{flex:none; width:70px; color:var(--gold); font-weight:700}
-.round .nums{display:flex; gap:8px; flex-wrap:wrap}
-.empty{color:#a99f8a; padding:20px 0; text-align:center}
+/* 오른쪽: 이전 당첨 번호 목록 */
+#side{position:absolute; right:40px; top:44px; width:420px; bottom:262px; z-index:6; display:flex; flex-direction:column;
+  border-radius:20px; background:linear-gradient(180deg, rgba(22,30,62,.78), rgba(13,19,40,.78)); border:1px solid rgba(230,207,159,.28);
+  box-shadow:0 20px 60px rgba(0,0,0,.35); overflow:hidden}
+.side-head{padding:26px 28px 18px; border-bottom:1px solid rgba(230,207,159,.18); display:flex; align-items:flex-end; justify-content:space-between}
+.side-eyebrow{font-family:'Montserrat',sans-serif; letter-spacing:.38em; font-size:12px; color:#cdb88f; margin-bottom:6px}
+.side-title{font-family:var(--serif); font-size:30px; font-weight:500; letter-spacing:.08em; color:var(--champ-l)}
+.side-count{font-size:15px; color:#cfc6b4; padding-bottom:4px}
+.side-count b{font-family:var(--num-font); font-weight:600; font-size:26px; color:var(--champ-l); margin:0 3px}
+.side-list{flex:1; overflow-y:auto; padding:10px 18px 18px; scrollbar-width:thin; scrollbar-color:rgba(230,207,159,.3) transparent}
+.srow{display:flex; gap:12px; align-items:flex-start; padding:12px 10px; border-bottom:1px dashed rgba(230,207,159,.14)}
+.srow .rn{flex:none; width:46px; font-family:var(--sans); font-size:15px; color:#bfae8b; line-height:36px}
+.srow .nums{display:flex; flex-wrap:wrap; gap:6px}
+.srow .chip{font-family:var(--num-font); font-weight:600; font-size:20px; min-width:54px; height:36px; line-height:35px; text-align:center; padding:0 8px;
+  border-radius:18px; border:1px solid rgba(230,207,159,.35); color:#efe5cd; background:rgba(255,255,255,.03)}
+.srow.new{background:rgba(230,207,159,.09); border-radius:12px; border-bottom-color:transparent; animation:rowin .5s ease-out}
+.srow.new .rn{color:var(--champ-l); font-weight:700}
+.srow.new .chip{background:linear-gradient(180deg,#fdf6e6,#e9d6ad); color:var(--ink); border-color:transparent; animation:chipin .45s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes rowin{from{opacity:0; transform:translateY(-10px)}}
+@keyframes chipin{from{transform:scale(0); opacity:0}}
+.side-empty{height:100%; display:grid; place-items:center; text-align:center; color:#9d95a8; font-size:16px; line-height:1.8}
+.side-empty i{display:block; font-style:normal; font-family:var(--latin); font-size:40px; color:rgba(230,207,159,.35)}
 
-#toast{position:absolute; left:50%; bottom:140px; transform:translateX(-50%) translateY(20px); opacity:0; z-index:40; padding:14px 26px; border-radius:10px; background:rgba(20,10,20,.92); border:1px solid rgba(243,210,122,.5); color:#fff1c1; font-size:20px; transition:.3s; pointer-events:none; white-space:nowrap}
+/* 설정 패널 */
+.overlay{position:absolute; inset:0; z-index:30; display:none; place-items:center; background:rgba(5,8,18,.65)}
+.overlay.open{display:grid}
+.panel{width:600px; max-height:900px; overflow:auto; padding:34px 38px; border-radius:16px; background:linear-gradient(180deg,#18214a,#0e1430); border:1px solid rgba(230,207,159,.45); box-shadow:0 30px 80px rgba(0,0,0,.6); user-select:text}
+.panel h2{font-family:var(--serif); font-size:24px; font-weight:600; color:var(--champ); margin-bottom:20px; letter-spacing:.08em}
+.field{display:grid; grid-template-columns:150px 1fr; align-items:center; gap:12px; margin-bottom:12px; font-size:16px; color:#e6ddc8}
+.field input[type=text],.field input[type=number]{width:100%; font:inherit; color:#fff; background:rgba(255,255,255,.06); border:1px solid rgba(230,207,159,.3); border-radius:8px; padding:9px 11px}
+.field input[type=checkbox]{width:19px; height:19px; accent-color:#c9a86a}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+.btn{font:inherit; font-size:15px; font-weight:700; cursor:pointer; border-radius:8px; padding:10px 17px; border:1px solid rgba(230,207,159,.45); color:#f1e6cc; background:transparent}
+.btn.gold{color:var(--ink); background:linear-gradient(180deg,#fbf3e1,#dcc391); border-color:transparent}
+.btn.danger{border-color:rgba(230,120,120,.6); color:#ffc2c2}
+.note{font-size:13.5px; color:#a9a193; margin-top:16px; line-height:1.6}
+
+#toast{position:absolute; left:740px; bottom:150px; transform:translateX(-50%) translateY(20px); opacity:0; z-index:40; padding:14px 26px; border-radius:10px; background:rgba(12,16,34,.94); border:1px solid rgba(230,207,159,.5); color:var(--champ-l); font-size:20px; transition:.3s; pointer-events:none; white-space:nowrap}
 #toast.show{opacity:1; transform:translateX(-50%)}
 </style>
 </head>
 <body>
 <div id="screen">
-  <canvas id="snow"></canvas>
+  <canvas id="sky"></canvas>
   <div id="spot"></div>
-  <div class="frame"></div>
-  <div id="garland"></div>
+  <div id="town"></div>
 
-  <div id="app">
+  <div id="left">
+    <div id="star"><div class="glow"></div><div class="r v"></div><div class="r h"></div><div class="r d1"></div><div class="r d2"></div><div class="core"></div></div>
     <header>
-      <div class="eyebrow">LUCKY DRAW</div>
-      <h1 id="title">2026 송년의 밤</h1>
-      <div><span class="sub" id="subtitle">행운권 추첨</span></div>
+      <div class="year" id="year">2026</div>
+      <div class="eyebrow">YEAR-END THANKSGIVING SERVICE</div>
+      <h1 id="title">송년감사예배</h1>
+      <div class="rule"></div>
+      <div class="sub" id="subtitle">행운권 추첨</div>
     </header>
 
     <main id="stage" title="클릭 또는 스페이스바로 추첨">
@@ -225,16 +253,24 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
 
     <footer>
       <div class="remain">남은 번호<b id="remain">250</b>/ <span id="total">250</span></div>
-      <div id="hist" title="클릭하면 전체 당첨 기록"></div>
       <div class="keys">
         <span><b>SPACE</b>추첨</span>
         <span><b>F</b>전체화면</span>
         <span id="soundKey"><b>M</b>소리</span>
-        <span><b>H</b>기록</span>
         <span><b>S</b>설정</span>
       </div>
     </footer>
   </div>
+
+  <aside id="side">
+    <div class="side-head">
+      <div><div class="side-eyebrow">WINNERS</div><div class="side-title">당첨 번호</div></div>
+      <div class="side-count">총<b id="winCount">0</b>개</div>
+    </div>
+    <div class="side-list" id="sideList"></div>
+  </aside>
+
+  <div id="ticket"><div class="t">뽑기번호</div><div class="n">NO.<span id="lastNo">&nbsp;</span></div></div>
 
   <div id="flash"></div>
   <canvas id="fx"></canvas>
@@ -243,12 +279,13 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
   <div class="overlay" id="settings">
     <div class="panel">
       <h2>추첨 설정</h2>
+      <label class="field">연도 <input type="text" id="sYear"></label>
       <label class="field">제목 <input type="text" id="sTitle"></label>
       <label class="field">부제 <input type="text" id="sSub"></label>
       <label class="field">시작 번호 <input type="number" id="sMin" min="1"></label>
       <label class="field">끝 번호 <input type="number" id="sMax" min="1"></label>
-      <label class="field">회전 시간(초) <input type="number" id="sDur" min="0.5" step="0.5"></label>
-      <label class="field">5개 모드 간격(초) <input type="number" id="sGap" min="0" step="0.5"></label>
+      <label class="field">회전 시간(초) <input type="number" id="sDur" min="0.3" step="0.1"></label>
+      <label class="field">5개 모드 간격(초) <input type="number" id="sGap" min="0" step="0.1"></label>
       <label class="field">중복 당첨 제외 <input type="checkbox" id="sNoDup"></label>
       <label class="field">효과음 <input type="checkbox" id="sSound"></label>
       <div class="row">
@@ -260,15 +297,6 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
     </div>
   </div>
 
-  <!-- 당첨 기록 -->
-  <div class="overlay" id="history">
-    <div class="panel">
-      <h2>당첨 기록</h2>
-      <div id="histList"></div>
-      <div class="row"><button class="btn gold" id="btnHistClose">닫기</button></div>
-    </div>
-  </div>
-
   <div id="toast"></div>
 </div>
 
@@ -277,8 +305,8 @@ footer{width:1860px; display:grid; grid-template-columns:auto 1fr auto; align-it
 const SW = 1920, SH = 1080;   // FHD 고정 해상도
 
 // ---------- 상태 ----------
-const KEY = 'yearend-lottery-v1';
-const defaults = { title:'2026 송년의 밤', subtitle:'행운권 추첨', min:1, max:250, duration:2, gap:1, noDup:true, sound:true, mode:1, rounds:[] };
+const KEY = 'thanksgiving-lottery-2026';
+const defaults = { year:'2026', title:'송년감사예배', subtitle:'행운권 추첨', min:1, max:250, duration:0.9, gap:0.5, noDup:true, sound:true, mode:1, rounds:[] };
 let state = Object.assign({}, defaults);
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
@@ -300,7 +328,7 @@ let ac = null, lastTick = 0;
 function audio(){ if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
 function tick(){
   if (!state.sound) return;
-  const now = performance.now(); if (now - lastTick < 36) return; lastTick = now;
+  const now = performance.now(); if (now - lastTick < 34) return; lastTick = now;
   const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
   o.type = 'triangle'; o.frequency.value = 1500 + Math.random() * 400;
   g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
@@ -310,7 +338,7 @@ function clack(){
   if (!state.sound) return;
   const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
   o.type = 'square'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.07);
-  g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  g.gain.setValueAtTime(0.045, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
   o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.1);
 }
 function chime(big){
@@ -318,12 +346,12 @@ function chime(big){
   const a = audio(), t0 = a.currentTime;
   const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568] : [783.99, 1046.5, 1318.5];
   notes.forEach((f, i) => {
-    const t = t0 + i * (big ? 0.085 : 0.07);
-    [['triangle', 0.16], ['sine', 0.08]].forEach(([type, vol], k) => {
+    const t = t0 + i * (big ? 0.08 : 0.06);
+    [['triangle', 0.15], ['sine', 0.07]].forEach(([type, vol], k) => {
       const o = a.createOscillator(), g = a.createGain();
       o.type = type; o.frequency.value = f * (k ? 2 : 1);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + (big ? 1.4 : 0.8));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (big ? 1.4 : 0.7));
       o.connect(g).connect(a.destination); o.start(t); o.stop(t + 1.5);
     });
   });
@@ -343,10 +371,10 @@ function dialSVG(){
 }
 function ballHTML(){
   return `<div class="ball idle"><div class="rays"></div>${dialSVG()}<div class="ring"></div>` +
-    `<div class="face"><div class="scan"></div><span class="qmark">?</span><div class="reels"></div></div></div>`;
+    `<div class="face"><div class="scan"></div><div class="nolabel">No.</div><span class="qmark">?</span><div class="reels"></div></div></div>`;
 }
 $('#single').innerHTML = ballHTML();
-$('#multi').innerHTML = [1,2,3,4,5].map(i => `<div class="slot">${ballHTML()}<div class="slot-label">No. ${i}</div></div>`).join('');
+$('#multi').innerHTML = [1,2,3,4,5].map(i => `<div class="slot">${ballHTML()}<div class="slot-label">${['I','II','III','IV','V'][i - 1]}</div></div>`).join('');
 
 function buildReels(ball){
   const L = digitsCount(), box = ball.querySelector('.reels');
@@ -379,8 +407,8 @@ function resetBalls(){
 
 function setMsg(kind, totalMs){
   const m = $('#msg');
-  if (kind === 'rolling') m.innerHTML = `<div class="rollwrap"><div class="rolling">DRAWING<i>.</i><i>.</i><i>.</i></div><div class="bar" style="--t:${totalMs}ms"><b></b></div></div>`;
-  else if (kind === 'win') m.innerHTML = '<div class="congrats">축하합니다!</div>';
+  if (kind === 'rolling') m.innerHTML = `<div class="rollwrap"><div class="rolling">DRAWING</div><div class="bar" style="--t:${totalMs}ms"><b></b></div></div>`;
+  else if (kind === 'win') m.innerHTML = '<div class="congrats">축하합니다</div>';
   else m.innerHTML = '<div class="hint"><kbd>SPACE</kbd> 를 눌러 추첨을 시작하세요</div>';
 }
 
@@ -394,8 +422,8 @@ function setMode(m){
 }
 
 function renderTexts(){
-  $('#title').textContent = state.title; $('#subtitle').textContent = state.subtitle;
-  document.title = `${state.title} · ${state.subtitle}`;
+  $('#year').textContent = state.year; $('#title').textContent = state.title; $('#subtitle').textContent = state.subtitle;
+  document.title = `${state.year} ${state.title} · ${state.subtitle}`;
 }
 function renderCount(bump){
   const r = $('#remain');
@@ -404,20 +432,21 @@ function renderCount(bump){
   $('#total').textContent = Math.max(0, state.max - state.min + 1);
   $('#soundKey').classList.toggle('off', !state.sound);
 }
-function renderHistory(bump){
-  const h = $('#hist');
-  if (!state.rounds.length) { h.innerHTML = '<span class="lbl">WINNERS</span><span style="opacity:.5">아직 추첨 기록이 없습니다</span>'; }
-  else {
-    const rs = state.rounds.slice().reverse();
-    h.innerHTML = '<span class="lbl">WINNERS</span>' + rs.map((r, i) =>
-      r.nums.map((n, k) => `<span class="chip ${i === 0 && bump ? 'new' : (i === 0 ? 'new' : '')}" style="${i === 0 && bump ? `animation-delay:${k * 0.08}s` : 'animation:none'}">${n}</span>`).join('')).join('<span class="sep"></span>');
-  }
-  const list = $('#histList');
-  list.innerHTML = state.rounds.length
-    ? state.rounds.map((r, i) => `<div class="round"><div class="rn">${i + 1}회차</div><div class="nums">${r.nums.map(n => `<span class="chip">${n}</span>`).join('')}</div></div>`).reverse().join('')
-    : '<div class="empty">아직 추첨 기록이 없습니다</div>';
-  renderCount(bump);
+function renderSide(fresh){
+  const list = $('#sideList');
+  const total = state.rounds.reduce((s, r) => s + r.nums.length, 0);
+  $('#winCount').textContent = total;
+  const last = state.rounds[state.rounds.length - 1];
+  $('#lastNo').textContent = last ? last.nums[last.nums.length - 1] : '\u00a0';
+  if (!state.rounds.length) { list.innerHTML = '<div class="side-empty"><div><i>✦</i>아직 추첨 기록이 없습니다</div></div>'; return; }
+  list.innerHTML = state.rounds.map((r, i) => ({ r, i })).reverse().map(({ r, i }, k) => {
+    const isNew = k === 0;
+    return `<div class="srow${isNew ? ' new' : ''}"${isNew && !fresh ? ' style="animation:none"' : ''}><div class="rn">${i + 1}회</div><div class="nums">` +
+      r.nums.map((n, j) => `<span class="chip"${isNew ? (fresh ? ` style="animation-delay:${j * 0.07}s"` : ' style="animation:none"') : ''}>${n}</span>`).join('') + '</div></div>';
+  }).join('');
+  list.scrollTop = 0;
 }
+function renderAll(fresh){ renderSide(fresh); renderCount(fresh); }
 
 // ---------- 추첨 애니메이션: 자릿수별 릴이 돌다가 왼쪽부터 차례로 멈춤 ----------
 const easeOutBack = (x, s = 1.3) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
@@ -425,11 +454,12 @@ function rollBall(ball, start, stopAt, final){
   return new Promise(res => {
     const reels = buildReels(ball), L = reels.length;
     const digs = String(final).padStart(L, '0').split('').map(Number);
-    const LOCK = Math.min(700, stopAt * 0.45), STEP = Math.min(350, stopAt * 0.2), S = 1.3;
+    const LOCK = Math.min(700, stopAt * 0.4), STEP = Math.min(350, stopAt * 0.15), S = 1.3;
+    const RAMP = Math.min(220, stopAt * 0.15);
     reels.forEach((r, j) => {
       r.el.classList.remove('lead', 'lock');
       r.p = Math.random() * 10; r.v = 0; r.done = false; r.locking = false;
-      r.vmax = 24 + j * 5 + Math.random() * 4;
+      r.vmax = 30 + j * 6 + Math.random() * 4;
       r.lockEnd = stopAt - (L - 1 - j) * STEP; r.lockStart = r.lockEnd - LOCK; r.d = digs[j];
       setReel(r, r.p, 0);
     });
@@ -438,15 +468,16 @@ function rollBall(ball, start, stopAt, final){
     let prev = start, lastDigit = null;
     function frame(now){
       const el = now - start, dt = Math.max(0, (now - prev) / 1000); prev = now;
-      reels.forEach(r => {
+      reels.forEach((r, j) => {
         if (r.done) return;
         if (el < r.lockStart) {
-          r.v = r.vmax * Math.min(1, el / 260);
+          r.v = r.vmax * Math.min(1, el / RAMP);
           r.p += r.v * dt; setReel(r, r.p, r.v);
         } else {
           if (!r.locking) {
             r.locking = true; r.p0 = r.p;
-            let pT = Math.ceil(r.p0 + r.vmax * (LOCK / 1000) / (S + 3));
+            const v0 = Math.max(8, r.v || r.vmax * .6);
+            let pT = Math.ceil(r.p0 + v0 * (LOCK / 1000) / (S + 3));
             while (((pT % 10) + 10) % 10 !== r.d) pT++;
             r.pT = pT;
           }
@@ -457,10 +488,10 @@ function rollBall(ball, start, stopAt, final){
           if (u >= 1) {
             r.done = true; setReel(r, r.pT, 0);
             r.el.classList.add('lock'); clack();
+            if (j < L - 1 && digs.slice(0, j + 1).every(d => d === 0)) r.el.classList.add('lead');
           }
         }
       });
-      // 가장 오른쪽(아직 도는) 릴의 숫자가 바뀔 때마다 틱 소리
       const act = [...reels].reverse().find(r => !r.done);
       if (act) { const dg = Math.floor(act.p); if (dg !== lastDigit) { lastDigit = dg; tick(); } }
       setDial(ball, Math.min(1, el / stopAt));
@@ -491,20 +522,20 @@ async function draw(){
   document.querySelectorAll('.slot').forEach(s => s.classList.remove('done'));
   const picks = sample(avail, need);
   const bs = balls();
-  const D = Math.max(0.5, +state.duration) * 1000, G = Math.max(0, +state.gap) * 1000;
+  const D = Math.max(0.3, +state.duration) * 1000, G = Math.max(0, +state.gap) * 1000;
   setMsg('rolling', D + (need - 1) * G);
   const start = performance.now();
   await Promise.all(bs.map((b, i) =>
     rollBall(b, start, D + i * G, picks[i]).then(() => {
       const last = i === need - 1;
-      chime(last); burstAt(b, last ? 1 : 0.55);
+      chime(last); burstAt(b, last ? 1 : 0.5);
       b.closest('.slot')?.classList.add('done');
-      const f = $('#flash'); if (last) { f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+      if (last) { const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
     })
   ));
   state.rounds.push({ mode: need, nums: picks, t: Date.now() });
-  save(); renderHistory(true);
-  setMsg('win'); rain(need === 5 ? 240 : 170);
+  save(); renderAll(true);
+  setMsg('win'); rain(need === 5 ? 200 : 140);
   rolling = false; document.body.classList.remove('drawing');
   document.querySelectorAll('.modes button').forEach(b => b.disabled = false);
 }
@@ -513,35 +544,43 @@ async function draw(){
 let toastT;
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600); }
 
-// ---------- 가랜드 ----------
-(function garland(){
-  const g = $('#garland'), H = 90, swags = 5, per = 9, sag = 36;
-  let path = '';
-  for (let s = 0; s < swags; s++) {
-    const x0 = s * SW / swags, x1 = (s + 1) * SW / swags;
-    path += `M${x0},0 Q${(x0 + x1) / 2},${sag * 2} ${x1},0 `;
+// ---------- 마을 실루엣 + 교회 ----------
+(function town(){
+  const Hh = 240; let rnd01 = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  let shapes = '', wins = '';
+  shapes += `<path d="M0,${Hh - 58} C320,${Hh - 92} 640,${Hh - 66} 960,${Hh - 84} S1600,${Hh - 64} 1920,${Hh - 92} L1920,${Hh} L0,${Hh}Z" fill="#151d3b"/>`;
+  let x = -20;
+  while (x < 1940) {
+    if (x > 1500 && x < 1690) { x = 1690; continue; }
+    const w = 56 + rnd01() * 96, h = 30 + rnd01() * 56, y = Hh - h, roof = rnd01() < .75;
+    shapes += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;
+    if (roof) shapes += `<polygon points="${(x - 4).toFixed(0)},${y.toFixed(0)} ${(x + w / 2).toFixed(0)},${(y - 14 - rnd01() * 16).toFixed(0)} ${(x + w + 4).toFixed(0)},${y.toFixed(0)}"/>`;
+    for (let wy = y + 12; wy < Hh - 14; wy += 16) for (let wx = x + 10; wx < x + w - 14; wx += 15)
+      if (rnd01() < .3) wins += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="6" height="7" opacity="${(.5 + rnd01() * .5).toFixed(2)}"/>`;
+    x += w + (rnd01() < .3 ? 8 : 0);
   }
-  g.innerHTML = `<svg viewBox="0 0 ${SW} ${H}"><path d="${path}" fill="none" stroke="#2c2a22" stroke-width="2"/></svg>`;
-  const cols = [['#ffe9a8','rgba(255,214,120,.55)'],['#ff5a5f','rgba(255,70,80,.45)'],['#fff6e0','rgba(255,240,200,.5)'],['#f3c14b','rgba(243,193,75,.5)'],['#7fd3a1','rgba(100,210,150,.35)']];
-  let k = 0;
-  for (let s = 0; s < swags; s++) for (let i = 1; i < per; i++) {
-    const t = i / per, x = (s + t) / swags * SW, y = 4 * sag * t * (1 - t);
-    const [c, gl] = cols[k++ % cols.length];
-    const b = document.createElement('div'); b.className = 'bulb';
-    b.style.cssText = `left:${x}px;top:${y + 2}px;--c:${c};--g:${gl};--d:${(1.6 + Math.random() * 1.8).toFixed(2)}s;--dl:${(-Math.random() * 3).toFixed(2)}s`;
-    g.appendChild(b);
-  }
+  // 교회
+  const cx = 1595;
+  shapes += `<rect x="${cx - 55}" y="${Hh - 104}" width="110" height="104"/>` +
+            `<polygon points="${cx - 62},${Hh - 104} ${cx},${Hh - 140} ${cx + 62},${Hh - 104}"/>` +
+            `<rect x="${cx - 20}" y="${Hh - 176}" width="40" height="76"/>` +
+            `<polygon points="${cx - 24},${Hh - 176} ${cx},${Hh - 222} ${cx + 24},${Hh - 176}"/>` +
+            `<rect x="${cx - 2}" y="${Hh - 240}" width="4" height="22"/><rect x="${cx - 9}" y="${Hh - 233}" width="18" height="4"/>`;
+  wins += `<rect x="${cx - 6}" y="${Hh - 160}" width="12" height="20" rx="6"/>` +
+          `<rect x="${cx - 38}" y="${Hh - 80}" width="10" height="18" rx="5"/><rect x="${cx + 28}" y="${Hh - 80}" width="10" height="18" rx="5"/>` +
+          `<rect x="${cx - 10}" y="${Hh - 40}" width="20" height="40" rx="10" opacity=".85"/>`;
+  $('#town').innerHTML = `<svg viewBox="0 0 1920 ${Hh}" width="1920" height="${Hh}"><g fill="#0a0f20">${shapes}</g><g fill="#ecc97f">${wins}</g></svg>`;
 })();
 
 // ---------- 화면 맞춤 (FHD 비율 유지) ----------
-const sc = $('#snow'), sx = sc.getContext('2d'), fc = $('#fx'), fx = fc.getContext('2d');
+const kc = $('#sky'), kx = kc.getContext('2d'), fc = $('#fx'), fx = fc.getContext('2d');
 const W = SW, H = SH;
 function fit(){
   scale = Math.min(innerWidth / SW, innerHeight / SH);
   screenEl.style.setProperty('--s', scale);
   const R = Math.max(1, Math.min(2, (window.devicePixelRatio || 1) * scale));
-  [sc, fc].forEach(c => { c.width = Math.round(SW * R); c.height = Math.round(SH * R); });
-  sx.setTransform(R, 0, 0, R, 0, 0); fx.setTransform(R, 0, 0, R, 0, 0);
+  [kc, fc].forEach(c => { c.width = Math.round(SW * R); c.height = Math.round(SH * R); });
+  kx.setTransform(R, 0, 0, R, 0, 0); fx.setTransform(R, 0, 0, R, 0, 0);
 }
 addEventListener('resize', fit); fit();
 
@@ -553,78 +592,93 @@ screenEl.addEventListener('mousemove', e => {
   screenEl.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
   screenEl.style.setProperty('--my', (y * 100).toFixed(1) + '%');
   const st = $('#stage');
-  st.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
+  st.style.setProperty('--ry', ((x - .4) * 10).toFixed(2) + 'deg');
   st.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
   document.body.classList.remove('nocursor'); clearTimeout(hideT);
   hideT = setTimeout(() => document.body.classList.add('nocursor'), 2500);
 });
 screenEl.addEventListener('mouseleave', () => { const st = $('#stage'); st.style.setProperty('--rx', '0deg'); st.style.setProperty('--ry', '0deg'); });
 
-// ---------- 배경: 눈 + 반짝이 + 떠다니는 숫자 / 꽃가루 ----------
-const flakes = Array.from({ length: 190 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 2.4, vy: .25 + Math.random() * .8, ph: Math.random() * 6.28, a: .25 + Math.random() * .55 }));
-const sparks = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H * .9, s: 1.5 + Math.random() * 3, ph: Math.random() * 6.28, sp: .01 + Math.random() * .03 }));
-function newFloat(init){ return { x: 60 + Math.random() * (W - 120), y: init ? Math.random() * H : H + 80, s: 24 + Math.random() * 80, v: .18 + Math.random() * .45, a: .018 + Math.random() * .03, n: state.min + rnd(Math.max(1, state.max - state.min + 1)), t: Math.random() * 6 }; }
-const floats = Array.from({ length: 26 }, () => newFloat(true));
-let parts = [], boost = 1;
+// ---------- 밤하늘: 별 + 반짝이 + 별똥별 + 떠다니는 숫자 / 꽃가루 ----------
+const stars = Array.from({ length: 260 }, () => ({ x: Math.random() * W, y: Math.random() * (H - 160), r: Math.random() < .9 ? .4 + Math.random() * 1.1 : 1.4 + Math.random() * 1.1, ph: Math.random() * 6.28, sp: .01 + Math.random() * .04, a: .3 + Math.random() * .6 }));
+const sparks = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: 40 + Math.random() * (H - 300), s: 1.6 + Math.random() * 2.6, ph: Math.random() * 6.28, sp: .008 + Math.random() * .02 }));
+function newFloat(init){ return { x: 60 + Math.random() * 1340, y: init ? Math.random() * (H - 120) : H - 60, s: 24 + Math.random() * 70, v: .16 + Math.random() * .4, a: .016 + Math.random() * .026, n: state.min + rnd(Math.max(1, state.max - state.min + 1)), t: Math.random() * 6 }; }
+const floats = Array.from({ length: 20 }, () => newFloat(true));
+let parts = [], meteors = [], boost = 1, nextMeteor = 4;
 
-const CONF = ['#f3d27a','#ffe9a8','#c9972f','#ffffff','#e63946','#b3122e','#d9dbe8','#f6b9c2'];
+const CONF = ['#f6e9cb','#e6cf9f','#c9a86a','#ffffff','#fff7e6','#d8dce8','#b9c6e8','#f0d79f'];
 function burst(x, y, n, power){
   for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 9) * power;
-    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4 * power, w: 7 + Math.random() * 9, h: 3.5 + Math.random() * 5.5,
-      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35, c: CONF[rnd(CONF.length)], life: 0, max: 150 + Math.random() * 110, ph: Math.random() * 6.28, circ: Math.random() < .22 });
+    const a = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 8) * power;
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3.5 * power, w: 6 + Math.random() * 8, h: 3 + Math.random() * 5,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35, c: CONF[rnd(CONF.length)], life: 0, max: 140 + Math.random() * 100, ph: Math.random() * 6.28, circ: Math.random() < .3 });
   }
 }
 function burstAt(el, power){
   const r = el.getBoundingClientRect(), s = screenEl.getBoundingClientRect();
   const x = (r.left - s.left + r.width / 2) / scale, y = (r.top - s.top + r.height / 2) / scale;
-  burst(x, y, Math.round(100 * power + 30), .8 + power * .6);
+  burst(x, y, Math.round(90 * power + 24), .8 + power * .55);
 }
 function rain(n){
-  for (let i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 3,
-    w: 7 + Math.random() * 9, h: 3.5 + Math.random() * 5.5, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: CONF[rnd(CONF.length)], life: 0, max: 340 + Math.random() * 120, ph: Math.random() * 6.28, circ: Math.random() < .2 });
+  for (let i = 0; i < n; i++) parts.push({ x: Math.random() * 1480, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 3,
+    w: 6 + Math.random() * 8, h: 3 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: CONF[rnd(CONF.length)], life: 0, max: 320 + Math.random() * 100, ph: Math.random() * 6.28, circ: Math.random() < .25 });
+}
+function star4(ctx, x, y, r){
+  ctx.beginPath(); ctx.moveTo(x, y - r * 2.4); ctx.lineTo(x + r * .32, y - r * .32); ctx.lineTo(x + r * 2.4, y); ctx.lineTo(x + r * .32, y + r * .32);
+  ctx.lineTo(x, y + r * 2.4); ctx.lineTo(x - r * .32, y + r * .32); ctx.lineTo(x - r * 2.4, y); ctx.lineTo(x - r * .32, y - r * .32); ctx.closePath(); ctx.fill();
 }
 
 let tPrev = performance.now();
 function loop(now){
   const dt = Math.min(3, (now - tPrev) / 16.67); tPrev = now;
-  boost += ((rolling ? 7 : 1) - boost) * Math.min(1, .05 * dt);
-  sx.clearRect(0, 0, W, H);
-  // 떠다니는 숫자 (추첨 중엔 빨라지고 숫자가 계속 바뀜)
-  sx.textAlign = 'center';
+  boost += ((rolling ? 7 : 1) - boost) * Math.min(1, .06 * dt);
+  kx.clearRect(0, 0, W, H);
+  // 별
+  for (const s of stars) {
+    s.ph += s.sp * dt * (rolling ? 2.5 : 1);
+    kx.globalAlpha = s.a * (.55 + .45 * Math.sin(s.ph)); kx.fillStyle = '#fffaf0';
+    kx.beginPath(); kx.arc(s.x, s.y, s.r, 0, 6.283); kx.fill();
+  }
+  for (const s of sparks) {
+    s.ph += s.sp * dt; const a = Math.max(0, Math.sin(s.ph)); if (a < .02) continue;
+    kx.globalAlpha = .4 + a * .6; kx.fillStyle = '#f8ecd0'; star4(kx, s.x, s.y, s.s * (.6 + a * .4));
+  }
+  // 별똥별
+  nextMeteor -= dt / 60 * (rolling ? 4 : 1);
+  if (nextMeteor <= 0) { nextMeteor = 5 + Math.random() * 7; meteors.push({ x: 200 + Math.random() * 1500, y: 30 + Math.random() * 260, vx: -(9 + Math.random() * 5), vy: 3.2 + Math.random() * 2, life: 0, max: 50 + Math.random() * 25 }); }
+  for (const m of meteors) {
+    m.life += dt; m.x += m.vx * dt; m.y += m.vy * dt;
+    const a = Math.sin(Math.PI * Math.min(1, m.life / m.max));
+    const g = kx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+    g.addColorStop(0, `rgba(255,250,236,${(.9 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(255,250,236,0)');
+    kx.globalAlpha = 1; kx.strokeStyle = g; kx.lineWidth = 1.6; kx.beginPath(); kx.moveTo(m.x, m.y); kx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12); kx.stroke();
+  }
+  meteors = meteors.filter(m => m.life < m.max);
+  // 떠다니는 숫자
+  kx.textAlign = 'center';
   const span = Math.max(1, state.max - state.min + 1);
   for (const f of floats) {
     f.y -= f.v * boost * dt;
     if (f.y < -100) Object.assign(f, newFloat(false));
     if (rolling) { f.t += dt; if (f.t > 3) { f.t = Math.random() * 1.5; f.n = state.min + rnd(span); } }
-    sx.globalAlpha = Math.min(.1, f.a * (1 + (boost - 1) * .22));
-    sx.fillStyle = '#f6dc8e';
-    sx.font = `700 ${f.s.toFixed(0)}px Oswald, Impact, sans-serif`;
-    sx.fillText(f.n, f.x, f.y);
+    kx.globalAlpha = Math.min(.09, f.a * (1 + (boost - 1) * .22));
+    kx.fillStyle = '#f6e9cb';
+    kx.font = `600 ${f.s.toFixed(0)}px Oswald, Impact, sans-serif`;
+    kx.fillText(f.n, f.x, f.y);
   }
-  for (const f of flakes) {
-    f.y += f.vy * dt; f.ph += .01 * dt; f.x += Math.sin(f.ph) * .35 * dt;
-    if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-    sx.globalAlpha = f.a; sx.fillStyle = '#fff'; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
-  }
-  for (const s of sparks) {
-    s.ph += s.sp * dt; const a = Math.max(0, Math.sin(s.ph)); if (a < .02) continue;
-    const r = s.s * a; sx.globalAlpha = a * .9; sx.fillStyle = '#ffe7a3';
-    sx.beginPath(); sx.moveTo(s.x, s.y - r * 2.2); sx.lineTo(s.x + r * .35, s.y - r * .35); sx.lineTo(s.x + r * 2.2, s.y); sx.lineTo(s.x + r * .35, s.y + r * .35);
-    sx.lineTo(s.x, s.y + r * 2.2); sx.lineTo(s.x - r * .35, s.y + r * .35); sx.lineTo(s.x - r * 2.2, s.y); sx.lineTo(s.x - r * .35, s.y - r * .35); sx.closePath(); sx.fill();
-  }
-  sx.globalAlpha = 1;
+  kx.globalAlpha = 1;
+  // 꽃가루
   fx.clearRect(0, 0, W, H);
   if (parts.length) {
     for (const p of parts) {
-      p.life += dt; p.vx *= Math.pow(.985, dt); p.vy = p.vy * Math.pow(.985, dt) + .16 * dt;
-      if (p.vy > 4.4) p.vy = 4.4;
+      p.life += dt; p.vx *= Math.pow(.985, dt); p.vy = p.vy * Math.pow(.985, dt) + .15 * dt;
+      if (p.vy > 4.2) p.vy = 4.2;
       p.ph += .12 * dt; p.x += (p.vx + Math.sin(p.ph) * .8) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       const a = Math.min(1, (p.max - p.life) / 40);
       if (a <= 0) continue;
       fx.save(); fx.globalAlpha = a; fx.translate(p.x, p.y); fx.rotate(p.rot); fx.scale(1, Math.cos(p.ph));
       fx.fillStyle = p.c;
-      if (p.circ) { fx.beginPath(); fx.arc(0, 0, p.h * .7, 0, 6.283); fx.fill(); } else fx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      if (p.circ) { fx.beginPath(); fx.arc(0, 0, p.h * .6, 0, 6.283); fx.fill(); } else fx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       fx.restore();
     }
     parts = parts.filter(p => p.life < p.max && p.y < H + 40);
@@ -633,47 +687,45 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
-// ---------- 설정 / 기록 패널 ----------
-const settings = $('#settings'), historyPanel = $('#history');
+// ---------- 설정 패널 ----------
+const settings = $('#settings');
 function openSettings(){
   if (rolling) return;
-  $('#sTitle').value = state.title; $('#sSub').value = state.subtitle; $('#sMin').value = state.min; $('#sMax').value = state.max;
+  $('#sYear').value = state.year; $('#sTitle').value = state.title; $('#sSub').value = state.subtitle; $('#sMin').value = state.min; $('#sMax').value = state.max;
   $('#sDur').value = state.duration; $('#sGap').value = state.gap; $('#sNoDup').checked = state.noDup; $('#sSound').checked = state.sound;
-  historyPanel.classList.remove('open'); settings.classList.add('open');
+  settings.classList.add('open');
 }
 function applySettings(){
+  state.year = $('#sYear').value.trim();
   state.title = $('#sTitle').value.trim() || defaults.title;
   state.subtitle = $('#sSub').value.trim() || defaults.subtitle;
   const mn = parseInt($('#sMin').value, 10), mx = parseInt($('#sMax').value, 10);
   state.min = Number.isFinite(mn) ? mn : 1; state.max = Number.isFinite(mx) ? mx : 250;
   const d = parseFloat($('#sDur').value), g = parseFloat($('#sGap').value);
-  state.duration = Number.isFinite(d) && d > 0 ? d : 2; state.gap = Number.isFinite(g) && g >= 0 ? g : 1;
+  state.duration = Number.isFinite(d) && d > 0 ? d : defaults.duration; state.gap = Number.isFinite(g) && g >= 0 ? g : defaults.gap;
   state.noDup = $('#sNoDup').checked; state.sound = $('#sSound').checked;
-  save(); renderTexts(); renderHistory();
+  save(); renderTexts(); renderAll();
 }
-function closePanels(){ if (settings.classList.contains('open')) applySettings(); settings.classList.remove('open'); historyPanel.classList.remove('open'); }
-function anyOpen(){ return settings.classList.contains('open') || historyPanel.classList.contains('open'); }
-function openHistory(){ if (rolling) return; settings.classList.remove('open'); renderHistory(); historyPanel.classList.add('open'); }
+function closePanels(){ if (settings.classList.contains('open')) applySettings(); settings.classList.remove('open'); }
+const anyOpen = () => settings.classList.contains('open');
 
 settings.addEventListener('input', applySettings);
 $('#btnClose').onclick = closePanels;
-$('#btnHistClose').onclick = closePanels;
 $('#btnUndo').onclick = () => {
   if (!state.rounds.length) { toast('취소할 회차가 없습니다'); return; }
   const r = state.rounds[state.rounds.length - 1];
-  if (!confirm(`${state.rounds.length}회차 (${r.nums.join(', ')}) 기록을 취소할까요?\n취소한 번호는 다시 추첨 대상이 됩니다.`)) return;
-  state.rounds.pop(); save(); renderHistory(); resetBalls(); setMsg('idle'); toast('마지막 회차를 취소했습니다');
+  if (!confirm(`${state.rounds.length}회 (${r.nums.join(', ')}) 기록을 취소할까요?\n취소한 번호는 다시 추첨 대상이 됩니다.`)) return;
+  state.rounds.pop(); save(); renderAll(); resetBalls(); setMsg('idle'); toast('마지막 회차를 취소했습니다');
 };
 $('#btnReset').onclick = () => {
   if (!confirm('당첨 기록을 모두 지우고 처음부터 다시 추첨할까요?')) return;
-  state.rounds = []; save(); renderHistory(); resetBalls(); setMsg('idle'); toast('당첨 기록을 초기화했습니다');
+  state.rounds = []; save(); renderAll(); resetBalls(); setMsg('idle'); toast('당첨 기록을 초기화했습니다');
 };
-[settings, historyPanel].forEach(o => o.addEventListener('click', e => { if (e.target === o) closePanels(); }));
+settings.addEventListener('click', e => { if (e.target === settings) closePanels(); });
 
 // ---------- 입력 ----------
 document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => { setMode(+b.dataset.mode); b.blur(); }));
 $('#stage').addEventListener('click', () => { if (!anyOpen()) draw(); });
-$('#hist').addEventListener('click', openHistory);
 
 function toggleFS(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
@@ -686,15 +738,14 @@ document.addEventListener('keydown', e => {
     case 'Digit2': case 'Numpad2': case 'Digit5': case 'Numpad5': if (!anyOpen()) setMode(5); break;
     case 'KeyF': toggleFS(); break;
     case 'KeyM': state.sound = !state.sound; save(); renderCount(); toast(state.sound ? '효과음 켜짐' : '효과음 꺼짐'); break;
-    case 'KeyS': settings.classList.contains('open') ? closePanels() : openSettings(); break;
-    case 'KeyH': historyPanel.classList.contains('open') ? closePanels() : openHistory(); break;
+    case 'KeyS': anyOpen() ? closePanels() : openSettings(); break;
     case 'Escape': closePanels(); break;
   }
 });
 document.addEventListener('keyup', e => { if (e.code === 'Space' && !e.target.matches('input, textarea')) e.preventDefault(); });
 
 // ---------- 시작 ----------
-renderTexts(); renderHistory(); setMode(state.mode === 5 ? 5 : 1);
+renderTexts(); renderAll(); setMode(state.mode === 5 ? 5 : 1);
 })();
 </script>
 </body>
