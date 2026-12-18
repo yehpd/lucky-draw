@@ -78,6 +78,8 @@ main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:
   transform:perspective(1600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .4s ease-out}
 .view.hidden{display:none}
 #multi{gap:74px}
+#multi.n2{gap:130px} #multi.n3{gap:104px} #multi.n4{gap:86px}
+#multi .slot.off{display:none}
 .slot{display:flex; flex-direction:column; align-items:center; gap:44px}
 .slot-label{font-family:var(--latin); font-style:italic; font-weight:600; color:var(--champ); letter-spacing:.12em; font-size:23px; opacity:.8; transition:.3s}
 .slot.done .slot-label{opacity:1; text-shadow:0 0 12px rgba(246,233,203,.7)}
@@ -86,6 +88,9 @@ main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:
 .ball{position:relative; width:var(--size); height:var(--size); border-radius:50%; flex:none; transition:transform .3s}
 #single .ball{--size:336px; --fs:140px}
 #multi .ball{--size:236px; --fs:96px}
+#multi.n2 .ball{--size:290px; --fs:120px}
+#multi.n3 .ball{--size:272px; --fs:112px}
+#multi.n4 .ball{--size:254px; --fs:104px}
 .ball.idle:hover{transform:scale(1.035)}
 .ball .rays{position:absolute; inset:-50%; border-radius:50%; opacity:0; transition:opacity .5s;
   background:repeating-conic-gradient(from 0deg, rgba(250,238,210,.2) 0deg 4deg, transparent 4deg 15deg);
@@ -160,7 +165,7 @@ main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:
 
 /* 모드 선택 */
 .modes{position:relative; z-index:6; display:flex; gap:10px; padding:6px; border-radius:999px; background:rgba(10,15,32,.6); border:1px solid rgba(230,207,159,.3); margin-bottom:132px}
-.modes button{font-family:var(--sans); font-weight:500; font-size:20px; color:#e3dac6; background:transparent; border:0; border-radius:999px; padding:.55em 1.5em; cursor:pointer; transition:.25s; letter-spacing:.06em}
+.modes button{font-family:var(--sans); font-weight:500; font-size:20px; color:#e3dac6; background:transparent; border:0; border-radius:999px; padding:.55em 1.25em; cursor:pointer; transition:.25s; letter-spacing:.06em}
 .modes button:not(.active):not(:disabled):hover{background:rgba(230,207,159,.12); color:#fff}
 .modes button kbd{font-family:'Montserrat',sans-serif; font-size:.75em; border:1px solid currentColor; border-radius:4px; padding:0 .45em; margin-right:.6em; opacity:.7}
 .modes button.active{color:var(--ink); font-weight:700; background:linear-gradient(180deg,#fbf3e1,#e6d2a6 60%,#cfb27a); box-shadow:0 4px 18px rgba(230,207,159,.3)}
@@ -248,15 +253,18 @@ main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:
     </main>
 
     <nav class="modes">
-      <button data-mode="1"><kbd>1</kbd>1개 번호 추첨</button>
-      <button data-mode="5"><kbd>2</kbd>5개 번호 추첨</button>
+      <button data-mode="1"><kbd>1</kbd>1개 추첨</button>
+      <button data-mode="2"><kbd>2</kbd>2개 추첨</button>
+      <button data-mode="3"><kbd>3</kbd>3개 추첨</button>
+      <button data-mode="4"><kbd>4</kbd>4개 추첨</button>
+      <button data-mode="5"><kbd>5</kbd>5개 추첨</button>
     </nav>
 
   </div>
 
   <div id="keys">
     <span><b>SPACE</b>추첨</span>
-    <span><b>1·2</b>모드</span>
+    <span><b>1~5</b>추첨 개수</span>
     <span><b>F</b>전체화면</span>
     <span id="soundKey"><b>M</b>소리</span>
     <span><b>H</b>기록</span>
@@ -285,7 +293,7 @@ main#stage{flex:1; width:100%; display:flex; flex-direction:column; align-items:
       <label class="field">시작 번호 <input type="number" id="sMin" min="1"></label>
       <label class="field">끝 번호 <input type="number" id="sMax" min="1"></label>
       <label class="field">회전 시간(초) <input type="number" id="sDur" min="0.3" step="0.1"></label>
-      <label class="field">5개 모드 간격(초) <input type="number" id="sGap" min="0" step="0.1"></label>
+      <label class="field">여러 개 추첨 간격(초) <input type="number" id="sGap" min="0" step="0.1"></label>
       <label class="field">중복 당첨 제외 <input type="checkbox" id="sNoDup"></label>
       <label class="field">효과음 <input type="checkbox" id="sSound"></label>
       <div class="row">
@@ -409,7 +417,8 @@ function setDial(ball, prog){
   if (lit !== d.lit) { d.tks.forEach((t, i) => t.classList.toggle('on', i < lit)); d.lit = lit; }
 }
 
-function balls(){ return [...document.querySelectorAll(state.mode === 5 ? '#multi .ball' : '#single .ball')]; }
+const modeN = () => Math.min(5, Math.max(1, parseInt(state.mode, 10) || 1));
+function balls(){ const n = modeN(); return n === 1 ? [...document.querySelectorAll('#single .ball')] : [...document.querySelectorAll('#multi .slot')].slice(0, n).map(s => s.querySelector('.ball')); }
 function resetBalls(){
   document.querySelectorAll('.ball').forEach(b => { b.className = 'ball idle'; setDial(b, 0); });
   document.querySelectorAll('.slot').forEach(s => s.classList.remove('done'));
@@ -424,9 +433,11 @@ function setMsg(kind, totalMs){
 
 function setMode(m){
   if (rolling) return;
-  state.mode = m; save();
+  m = Math.min(5, Math.max(1, m)); state.mode = m; save();
   $('#single').classList.toggle('hidden', m !== 1);
-  $('#multi').classList.toggle('hidden', m !== 5);
+  const mv = $('#multi'); mv.classList.toggle('hidden', m === 1);
+  mv.className = mv.className.replace(/\bn\d\b/g, '').trim(); if (m > 1) mv.classList.add('n' + m);
+  mv.querySelectorAll('.slot').forEach((s, i) => s.classList.toggle('off', i >= m));
   document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', +b.dataset.mode === m));
   resetBalls(); setMsg('idle');
 }
@@ -526,7 +537,7 @@ function rollBall(ball, start, stopAt, final){
 async function draw(){
   if (rolling) return;
   if (state.max < state.min) { toast('번호 범위를 확인해 주세요 (설정: S)'); return; }
-  const need = state.mode === 5 ? 5 : 1;
+  const need = modeN();
   const avail = available();
   if (avail.length < need) {
     toast(avail.length ? `남은 번호가 ${avail.length}개뿐이라 ${need}개를 뽑을 수 없어요` : '모든 번호가 추첨되었습니다');
@@ -551,7 +562,7 @@ async function draw(){
   ));
   state.rounds.push({ mode: need, nums: picks, t: Date.now() });
   save(); renderAll(true);
-  setMsg('win'); rain(need === 5 ? 200 : 140);
+  setMsg('win'); rain(120 + need * 18);
   rolling = false; document.body.classList.remove('drawing');
   document.querySelectorAll('.modes button').forEach(b => b.disabled = false);
 }
@@ -754,8 +765,9 @@ document.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && !anyOpen()) draw(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   switch (e.code) {
-    case 'Digit1': case 'Numpad1': if (!anyOpen()) setMode(1); break;
-    case 'Digit2': case 'Numpad2': case 'Digit5': case 'Numpad5': if (!anyOpen()) setMode(5); break;
+    case 'Digit1': case 'Numpad1': case 'Digit2': case 'Numpad2': case 'Digit3': case 'Numpad3':
+    case 'Digit4': case 'Numpad4': case 'Digit5': case 'Numpad5':
+      if (!anyOpen()) setMode(+e.code.slice(-1)); break;
     case 'KeyF': toggleFS(); break;
     case 'KeyM': state.sound = !state.sound; save(); renderCount(); toast(state.sound ? '효과음 켜짐' : '효과음 꺼짐'); break;
     case 'KeyS': settings.classList.contains('open') ? closePanels() : openSettings(); break;
@@ -766,7 +778,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keyup', e => { if (e.code === 'Space' && !e.target.matches('input, textarea')) e.preventDefault(); });
 
 // ---------- 시작 ----------
-renderTexts(); renderAll(); setMode(state.mode === 5 ? 5 : 1);
+renderTexts(); renderAll(); setMode(modeN());
 })();
 </script>
 </body>
